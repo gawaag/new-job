@@ -7,12 +7,21 @@ import { CvThemePicker } from "@/components/cv/CvThemePicker";
 import { DossierTools } from "@/components/cv/DossierTools";
 import { ImportReview } from "@/components/cv/ImportReview";
 import { LayoutTools } from "@/components/cv/LayoutTools";
+import { OriginalCvPreview } from "@/components/cv/OriginalCvPreview";
 import { ProfileSwitcher } from "@/components/cv/ProfileSwitcher";
 import { TranslateBar } from "@/components/TranslateBar";
-import { loadResume, loadResumeEn, saveResume as persistResume, saveResumeEn } from "@/lib/client-store";
+import { activeProfileId, loadResume, loadResumeEn, saveResume as persistResume, saveResumeEn } from "@/lib/client-store";
 import { translateResume, type TranslateProgress } from "@/lib/translator";
 import { renderResumeDocument, type CvAppearance } from "@/lib/cv-templates";
-import { cleanResume, validateResume, type CvAlert } from "@/lib/skills/cv-cleaner";
+import {
+  downloadOriginalCv,
+  loadOriginalCvMeta,
+  mimeForFilename,
+  saveOriginalCvFile,
+  setCvUseMode,
+} from "@/lib/original-cv";
+import { preserveOriginalWriting } from "@/lib/cv-preserve";
+import { validateResume, type CvAlert } from "@/lib/skills/cv-cleaner";
 import { COLOR_PALETTE } from "@/lib/cv-catalog";
 import {
   blockFilled,
@@ -87,6 +96,9 @@ export function ResumeEditor({
   const [preview, setPreview] = useState<ResumeData>(resume ? normalizeResume(resume) : emptyResume());
   const [review, setReview] = useState<ResumeData | null>(null);
   const [alerts, setAlerts] = useState<CvAlert[]>([]);
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const [originalMode, setOriginalMode] = useState(false);
+  const [originalName, setOriginalName] = useState(filename);
   const [viewLang, setViewLang] = useState<"fr" | "en">("fr");
   const [translateBusy, setTranslateBusy] = useState(false);
   const [translateProgress, setTranslateProgress] = useState<TranslateProgress | null>(null);
@@ -130,6 +142,9 @@ export function ResumeEditor({
       setData(stored);
       setPreview(stored);
     }
+    const meta = loadOriginalCvMeta();
+    setOriginalMode(meta?.mode === "original");
+    if (meta?.filename) setOriginalName(meta.filename);
   }, [resume]);
 
   const filledCount = useMemo(
@@ -226,35 +241,124 @@ export function ResumeEditor({
     };
   }, []);
 
-  async function onUpload(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function readPendingFile() {
+    if (!pendingFile) throw new Error("Choisissez d'abord un fichier de CV.");
+    const { readUploadedCv } = await import("@/lib/cv-extract-browser");
+    return readUploadedCv(pendingFile);
+  }
+
+  async function keepOriginalFile(file: File) {
+    const profileId = activeProfileId();
+    await saveOriginalCvFile(profileId, file, {
+      filename: file.name,
+      mime: file.type || mimeForFilename(file.name),
+      mode: "original",
+      savedAt: new Date().toISOString(),
+    });
+    setOriginalName(file.name);
+    setOriginalMode(true);
+  }
+
+  async function onUseAsIs() {
     setPending(true);
     setError("");
-    setMessage("Lecture du CV…");
-    const form = new FormData(event.currentTarget);
-    const file = form.get("file");
+    setMessage("Conservation du CV d'origine…");
     try {
-      if (file instanceof File && file.size > 0) {
-        const { extractResumeInBrowser } = await import("@/lib/cv-extract-browser");
-        const parsed = await extractResumeInBrowser(file);
-        const cleaned = cleanResume({
-          ...parsed,
-          identite: { ...parsed.identite, photo_url: parsed.identite.photo_url || data.identite.photo_url },
+      const uploaded = await readPendingFile();
+      if (!pendingFile) throw new Error("Choisissez d'abord un fichier de CV.");
+      await keepOriginalFile(pendingFile);
+      const next = preserveOriginalWriting(
+        {
+          ...uploaded.resume,
+          identite: {
+            ...uploaded.resume.identite,
+            photo_url: uploaded.photo || uploaded.resume.identite.photo_url || data.identite.photo_url,
+          },
           theme: { ...data.theme, lang: "fr" as const },
-        });
-        setReview(cleaned.resume);
-        setAlerts(cleaned.alerts);
-        setPreview(cleaned.resume);
-        setMessage("CV lu. Vérifiez les champs avant d’enregistrer.");
-      } else {
-        persistCurrent(data);
-        setMessage("Profil enregistré dans ce navigateur.");
-      }
+        },
+        uploaded.rawText,
+      );
+      persistResume(next);
+      resumeFrRef.current = next;
+      showResume(next, "fr");
+      setReview(null);
+      setAlerts([]);
+      setPendingFile(null);
+      setMessage("CV d'origine conservé. Vous pouvez le prévisualiser et le télécharger tel quel.");
     } catch (err) {
       setError((err as Error).message);
       setMessage("");
     }
     setPending(false);
+  }
+
+  async function onOpenInEditor() {
+    setPending(true);
+    setError("");
+    setMessage("Lecture du CV…");
+    try {
+      const uploaded = await readPendingFile();
+      if (pendingFile) {
+        const profileId = activeProfileId();
+        await saveOriginalCvFile(profileId, pendingFile, {
+          filename: pendingFile.name,
+          mime: pendingFile.type || mimeForFilename(pendingFile.name),
+          mode: "editor",
+          savedAt: new Date().toISOString(),
+        });
+        setOriginalName(pendingFile.name);
+      }
+      const next = preserveOriginalWriting(
+        {
+          ...uploaded.resume,
+          identite: {
+            ...uploaded.resume.identite,
+            photo_url: uploaded.photo || uploaded.resume.identite.photo_url || data.identite.photo_url,
+          },
+          theme: { ...data.theme, lang: "fr" as const },
+        },
+        uploaded.rawText,
+      );
+      persistResume(next);
+      resumeFrRef.current = next;
+      showResume(next, "fr");
+      setOriginalMode(false);
+      setReview(null);
+      setAlerts(validateResume(next));
+      setPendingFile(null);
+      setOpen("blocs_custom");
+      setMessage("CV ouvert dans l'éditeur. Le texte d'origine est conservé, même si certains champs sont incomplets.");
+    } catch (err) {
+      setError((err as Error).message);
+      setMessage("");
+    }
+    setPending(false);
+  }
+
+  async function openStoredOriginalInEditor() {
+    setPending(true);
+    setError("");
+    try {
+      const profileId = activeProfileId();
+      setCvUseMode(profileId, "editor");
+      const next = preserveOriginalWriting(dataRef.current, dataRef.current.raw_text);
+      persistResume(next);
+      resumeFrRef.current = next;
+      showResume(next, "fr");
+      setOriginalMode(false);
+      setOpen("blocs_custom");
+      setMessage("CV ouvert dans l'éditeur. Vous pouvez modifier chaque champ.");
+    } catch (err) {
+      setError((err as Error).message);
+    }
+    setPending(false);
+  }
+
+  async function onUpload(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pendingFile) return;
+    persistCurrent(data);
+    setMessage("Profil enregistré dans ce navigateur.");
   }
 
   async function onSaveClick() {
@@ -287,6 +391,10 @@ export function ResumeEditor({
             resumeEnRef.current = loadResumeEn();
             showResume(normalized, "fr");
             setReview(null);
+            const meta = loadOriginalCvMeta();
+            setOriginalMode(meta?.mode === "original");
+            setOriginalName(meta?.filename || "");
+            setPendingFile(null);
             setMessage("CV changé.");
           }}
         />
@@ -300,6 +408,13 @@ export function ResumeEditor({
             setMessage("Dossier importé.");
           }}
         />
+        {alerts.length && !review ? (
+          <ul className="alert-list">
+            {alerts.map((alert) => (
+              <li key={`${alert.field}-${alert.message}`}>{alert.message}</li>
+            ))}
+          </ul>
+        ) : null}
         {review ? (
           <ImportReview
             resume={review}
@@ -328,11 +443,53 @@ export function ResumeEditor({
         <form className="card stack" onSubmit={onUpload}>
           <p className="muted">Le fichier est lu dans le CV actif. Les autres CV enregistrés restent en place.</p>
           <h2>Déposer un CV</h2>
-          <p className="muted">{filename ? `Fichier actuel : ${filename}` : "PDF, Word (.docx) ou texte."}</p>
+          <p className="muted">{originalName ? `Fichier actuel : ${originalName}` : "PDF, Word (.docx) ou texte."}</p>
           <label>
             Fichier
-            <input name="file" type="file" accept=".pdf,.docx,.txt" />
+            <input
+              name="file"
+              type="file"
+              accept=".pdf,.docx,.txt"
+              onChange={(event) => {
+                const file = event.target.files?.[0] || null;
+                setPendingFile(file);
+                setError("");
+                setMessage(file ? "Choisissez comment utiliser ce CV." : "");
+              }}
+            />
           </label>
+          {pendingFile ? (
+            <div className="cv-upload-choices">
+              <p>
+                Fichier choisi : <strong>{pendingFile.name}</strong>
+              </p>
+              <button className="btn" type="button" disabled={pending} onClick={() => void onUseAsIs()}>
+                Utiliser le CV tel quel
+              </button>
+              <button className="btn secondary" type="button" disabled={pending} onClick={() => void onOpenInEditor()}>
+                Ouvrir dans l&apos;éditeur
+              </button>
+            </div>
+          ) : null}
+          {originalMode ? (
+            <div className="stack">
+              <p className="ok">Ce CV est utilisé tel quel. Le fichier d&apos;origine reste disponible.</p>
+              <div className="toolbar">
+                <button
+                  className="btn"
+                  type="button"
+                  onClick={() => {
+                    downloadOriginalCv().catch((err: Error) => setError(err.message));
+                  }}
+                >
+                  Télécharger le CV d&apos;origine
+                </button>
+                <button className="btn secondary" type="button" disabled={pending} onClick={() => void openStoredOriginalInEditor()}>
+                  Ouvrir dans l&apos;éditeur
+                </button>
+              </div>
+            </div>
+          ) : null}
           <label>
             Poste recherché
             <input name="target_title" defaultValue={initialTitle} />
@@ -356,9 +513,11 @@ export function ResumeEditor({
               <option value="alternance">Alternance</option>
             </select>
           </label>
-          <button className="btn" type="submit" disabled={pending}>
-            Lire le CV
-          </button>
+          {!pendingFile ? (
+            <button className="btn secondary" type="submit" disabled={pending}>
+              Enregistrer le profil
+            </button>
+          ) : null}
         </form>
 
         {hasCv ? (
@@ -876,6 +1035,15 @@ export function ResumeEditor({
                     ) : null}
                     {block.id === "blocs_custom" ? (
                       <>
+                        <label>
+                          Texte d&apos;origine
+                          <textarea
+                            rows={10}
+                            value={data.raw_text}
+                            onChange={(event) => update((draft) => ({ ...draft, raw_text: event.target.value }))}
+                          />
+                        </label>
+                        <p className="muted">Tout le texte lu dans le fichier reste ici. Vous pouvez le corriger sans rien perdre.</p>
                         {data.blocs_custom.map((item, index) => (
                           <div className="stack" key={index}>
                             <input
@@ -939,19 +1107,38 @@ export function ResumeEditor({
       </div>
       {hasCv ? (
         <div className="resume-preview">
-          <A4Studio
-            resume={preview}
-            selected={selected}
-            onSelect={setSelected}
-            onChange={(next) => {
-              remember(dataRef.current);
-              commit(next, true);
-            }}
-          />
+          {originalMode ? (
+            <OriginalCvPreview rawText={preview.raw_text} />
+          ) : (
+            <A4Studio
+              resume={preview}
+              selected={selected}
+              onSelect={setSelected}
+              onChange={(next) => {
+                remember(dataRef.current);
+                commit(next, true);
+              }}
+            />
+          )}
         </div>
       ) : null}
     </div>
-    {hasCv ? (
+    {hasCv && originalMode ? (
+      <section className="cv-download-versions">
+        <h2>Télécharger le CV</h2>
+        <p className="muted">Le fichier envoyé est conservé tel quel, sans modèle reconstruit.</p>
+        <button
+          className="btn"
+          type="button"
+          onClick={() => {
+            downloadOriginalCv().catch((err: Error) => setError(err.message));
+          }}
+        >
+          Télécharger le CV d&apos;origine
+        </button>
+      </section>
+    ) : null}
+    {hasCv && !originalMode ? (
       <section className="cv-download-versions">
         <h2>Télécharger le CV</h2>
         <p className="muted">Deux versions du même CV. Le CV clair garde le thème clair et les couleurs choisies.</p>

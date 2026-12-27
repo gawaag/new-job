@@ -1,5 +1,6 @@
 import { currentUserId } from "./client-auth";
 import { demoAmineResume } from "./demo-resume";
+import { copyOriginalCvFile, copyOriginalCvMeta, deleteOriginalCv } from "./original-cv";
 import { emptyResume, normalizeResume } from "./resume";
 import { queueSupportSnapshotSync } from "./support-sync";
 import type { Job, JobStatus, ResumeData, ResumeTheme, SearchCriteria } from "./types";
@@ -165,6 +166,8 @@ export function duplicateProfile(id: string) {
   writeProfile(nextId, readProfile(id));
   const english = loadProfileResumeEn(id);
   if (english) saveProfileResumeEn(nextId, english);
+  copyOriginalCvMeta(id, nextId);
+  void copyOriginalCvFile(id, nextId);
   writeIndex({
     activeId: nextId,
     items: [...index.items, { id: nextId, name: `${source.name} (copie)` }],
@@ -180,6 +183,7 @@ export function deleteProfile(id: string) {
   if (key) window.localStorage.removeItem(key);
   const enKey = profileEnKey(id);
   if (enKey) window.localStorage.removeItem(enKey);
+  void deleteOriginalCv(id);
   const activeId = index.activeId === id ? items[0].id : index.activeId;
   writeIndex({ activeId, items });
   return readProfile(activeId);

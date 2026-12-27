@@ -53,7 +53,7 @@ export const SITE_COPY = {
     statsTemplates: "modèles de CV",
     statsAts: "modèles ATS",
     cvTitle: "Mon CV",
-    cvLead: "Remplissez votre profil une fois. Chaque modèle reprend ensuite les blocs utiles, sans champ vide.",
+    cvLead: "Déposez votre CV, puis gardez-le tel quel ou ouvrez-le dans l'éditeur. Rien n'est inventé.",
     jobsTitle: "Offres",
     jobsLead:
       "Lancez une recherche, filtrez par date de publication, puis suivez chaque offre : à postuler, candidature envoyée, relance, entretien, puis refus ou offre.",
@@ -259,7 +259,7 @@ export const SITE_COPY = {
     statsTemplates: "CV templates",
     statsAts: "ATS templates",
     cvTitle: "My CV",
-    cvLead: "Fill in your profile once. Each template then uses the useful blocks, with no empty fields.",
+    cvLead: "Upload your CV, then keep it as-is or open it in the editor. Nothing is invented.",
     jobsTitle: "Jobs",
     jobsLead:
       "Start a search, filter by posting date, then follow each job: to apply, application sent, follow-up, interview, then rejection or offer.",

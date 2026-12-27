@@ -12,6 +12,7 @@ import { TranslateBar } from "@/components/TranslateBar";
 import { A4Studio } from "@/components/cv/A4Studio";
 import { CvThemePicker } from "@/components/cv/CvThemePicker";
 import { LayoutTools } from "@/components/cv/LayoutTools";
+import { OriginalCvPreview } from "@/components/cv/OriginalCvPreview";
 import {
   activeProfileId,
   addManualJob,
@@ -35,6 +36,7 @@ import { generateCoverLetter, letterFromDraft } from "@/lib/cover-letter-engine"
 import { COLOR_PALETTE } from "@/lib/cv-catalog";
 import { structureOffer } from "@/lib/job-structure";
 import { applyTailoredCv, normalizeResume, resumeToCvData } from "@/lib/resume";
+import { downloadOriginalCv, isOriginalCvMode } from "@/lib/original-cv";
 import { tailorCv } from "@/lib/tailor";
 import type { CvSelection, Job, ResumeData } from "@/lib/types";
 
@@ -64,6 +66,7 @@ export function OfferClient() {
   const [profiles, setProfiles] = useState<ResumeProfileMeta[]>([]);
   const [profileId, setProfileId] = useState("");
   const [pane, setPane] = useState<"dossier" | "ats" | "envoi" | "entretien">("dossier");
+  const [originalMode, setOriginalMode] = useState(false);
 
   useEffect(() => {
     const items = listProfiles();
@@ -72,6 +75,7 @@ export function OfferClient() {
     const offerTheme = loadOfferTheme(id);
     setProfiles(items);
     setProfileId(chosen);
+    setOriginalMode(isOriginalCvMode(chosen));
     setResume(offerTheme ? { ...stored, theme: { ...stored.theme, ...offerTheme } } : stored);
     setResumeEn(loadOfferResumeEn(id));
     const storedLetterEn = loadLetterEn(id);
@@ -105,6 +109,7 @@ export function OfferClient() {
     const stored = loadProfileResume(nextId);
     setProfileId(nextId);
     saveOfferProfile(id, nextId);
+    setOriginalMode(isOriginalCvMode(nextId));
     setResume(stored);
     setResumeEn(null);
     if (job) {
@@ -118,8 +123,9 @@ export function OfferClient() {
 
   const tailored = useMemo(() => {
     if (!resume || !job) return resume;
+    if (originalMode) return resume;
     return applyTailoredCv(resume, tailorCv(resumeToCvData(resume), job));
-  }, [resume, job]);
+  }, [resume, job, originalMode]);
 
   function updateTheme(next: ResumeData) {
     if (english) {
@@ -242,21 +248,27 @@ export function OfferClient() {
             Ouvrir l&apos;annonce d&apos;origine
           </a>
         ) : null}
-        {shownResume ? (
+        {shownResume || originalMode ? (
           <>
             <button
               className="btn secondary"
               type="button"
               onClick={() => {
+                if (originalMode && !english) {
+                  downloadOriginalCv(profileId).catch(() => undefined);
+                  return;
+                }
+                if (!shownResume) return;
                 import("@/lib/client-pdf").then(({ exportResumePdf }) => exportResumePdf(shownResume));
               }}
             >
-              Télécharger le CV
+              {originalMode && !english ? "Télécharger le CV d'origine" : "Télécharger le CV"}
             </button>
             <button
               className="btn secondary"
               type="button"
               onClick={() => {
+                if (!shownResume) return;
                 import("@/lib/client-pdf").then(({ exportLetterPdf }) =>
                   exportLetterPdf(shownLetter, shownResume.identite.nom, shownResume),
                 );
@@ -362,7 +374,7 @@ export function OfferClient() {
         <summary>Texte original de l&apos;annonce</summary>
         <p>{offer.original}</p>
       </details>
-      {!resume?.identite.nom ? (
+      {!resume || (!resume.identite.nom && !originalMode && !resume.raw_text) ? (
         <p>
           Remplissez d&apos;abord votre CV. <Link href="/mon-cv">Mon CV</Link>
         </p>
@@ -370,7 +382,11 @@ export function OfferClient() {
         <>
           <article className="card">
             <h2>Choisir le CV et le thème du CV</h2>
-            <p className="muted">Les missions sont seulement réordonnées. Rien n&apos;a été ajouté. Le thème change le style du CV, pas les couleurs du site.</p>
+            <p className="muted">
+              {originalMode
+                ? "Ce CV est utilisé tel quel. Le fichier d'origine est conservé, sans modèle reconstruit."
+                : "Les missions sont seulement réordonnées. Rien n'a été ajouté. Le thème change le style du CV, pas les couleurs du site."}
+            </p>
             <label>
               CV à utiliser
               <select value={profileId} onChange={(event) => chooseProfile(event.target.value)}>
@@ -381,42 +397,49 @@ export function OfferClient() {
                 ))}
               </select>
             </label>
-            <CvThemePicker
-              template={(english && resumeEn ? resumeEn : resume).theme.template}
-              onPick={(templateId, color) => {
-                const current = english && resumeEn ? resumeEn : resume;
-                updateTheme({
-                  ...current,
-                  theme: { ...current.theme, template: templateId, color },
-                });
-              }}
-            />
-            <label>
-              Couleur du CV
-              <input
-                type="color"
-                value={(english && resumeEn ? resumeEn : resume).theme.color}
-                onChange={(event) => {
-                  const current = english && resumeEn ? resumeEn : resume;
-                  updateTheme({ ...current, theme: { ...current.theme, color: event.target.value } });
-                }}
-              />
-            </label>
-            <div className="toolbar">
-              {COLOR_PALETTE.map((color) => (
-                <button
-                  key={color}
-                  type="button"
-                  className="swatch"
-                  style={{ background: color }}
-                  aria-label={`Couleur du CV ${color}`}
-                  onClick={() => {
+            {originalMode && !english ? null : (
+              <>
+                <CvThemePicker
+                  template={(english && resumeEn ? resumeEn : resume)!.theme.template}
+                  onPick={(templateId, color) => {
                     const current = english && resumeEn ? resumeEn : resume;
-                    updateTheme({ ...current, theme: { ...current.theme, color } });
+                    if (!current) return;
+                    updateTheme({
+                      ...current,
+                      theme: { ...current.theme, template: templateId, color },
+                    });
                   }}
                 />
-              ))}
-            </div>
+                <label>
+                  Couleur du CV
+                  <input
+                    type="color"
+                    value={(english && resumeEn ? resumeEn : resume)?.theme.color || "#1e3a5f"}
+                    onChange={(event) => {
+                      const current = english && resumeEn ? resumeEn : resume;
+                      if (!current) return;
+                      updateTheme({ ...current, theme: { ...current.theme, color: event.target.value } });
+                    }}
+                  />
+                </label>
+                <div className="toolbar">
+                  {COLOR_PALETTE.map((color) => (
+                    <button
+                      key={color}
+                      type="button"
+                      className="swatch"
+                      style={{ background: color }}
+                      aria-label={`Couleur du CV ${color}`}
+                      onClick={() => {
+                        const current = english && resumeEn ? resumeEn : resume;
+                        if (!current) return;
+                        updateTheme({ ...current, theme: { ...current.theme, color } });
+                      }}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
           </article>
           {editing && shownResume ? (
             <LayoutTools
@@ -428,7 +451,9 @@ export function OfferClient() {
               canUndo={false}
             />
           ) : null}
-          {shownResume ? (
+          {originalMode && !english ? (
+            <OriginalCvPreview profileId={profileId} rawText={resume?.raw_text} />
+          ) : shownResume ? (
             <article className="card">
               <h2>Aperçu du CV adapté</h2>
               <A4Studio

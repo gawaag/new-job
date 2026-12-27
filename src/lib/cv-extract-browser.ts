@@ -1,9 +1,16 @@
 import { columnsFromItems, flattenColumns, flattenTwoColumns, detectTwoColumnLayout, type TextItem } from "./cv-columns";
 import { parseCv } from "./cv-parse";
 import { extractPortraitPhoto } from "./cv-photo";
-import { cleanResume } from "./skills/cv-cleaner";
-import { cvDataToResume } from "./resume";
+import { preserveOriginalWriting } from "./cv-preserve";
+import { cvDataToResume, emptyResume } from "./resume";
+import { validateResume } from "./skills/cv-cleaner";
 import type { ResumeData } from "./types";
+
+export type UploadedCvRead = {
+  rawText: string;
+  photo: string | null;
+  resume: ResumeData;
+};
 
 async function extractDocxText(file: File) {
   const mammoth = await import("mammoth");
@@ -26,7 +33,7 @@ async function extractDocxText(file: File) {
   return raw.value.trim();
 }
 
-async function extractPdfResume(file: File) {
+async function extractPdfContents(file: File) {
   const pdfjs = await import("pdfjs-dist");
   pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
   const data = new Uint8Array(await file.arrayBuffer());
@@ -60,26 +67,58 @@ async function extractPdfResume(file: File) {
   } catch {
     photo = null;
   }
-  const parsed = parseCv(pages.join("\n\n"), items, pageWidth, photo);
+  return { rawText: pages.join("\n\n"), items, pageWidth, photo };
+}
+
+function assertSupported(file: File) {
+  const lower = file.name.toLowerCase();
+  if (lower.endsWith(".doc")) {
+    throw new Error("Enregistrez le fichier Word au format .docx, puis renvoyez-le.");
+  }
+  if (!lower.endsWith(".txt") && !lower.endsWith(".docx") && !lower.endsWith(".pdf")) {
+    throw new Error("Envoyez un PDF, un fichier Word (.docx) ou un fichier texte.");
+  }
+}
+
+async function extractRawContents(file: File) {
+  assertSupported(file);
+  const lower = file.name.toLowerCase();
+  if (lower.endsWith(".txt")) {
+    return { rawText: (await file.text()).replace(/\u0000/g, "").trim(), items: [] as TextItem[], pageWidth: 595, photo: null as string | null };
+  }
+  if (lower.endsWith(".docx")) {
+    return { rawText: await extractDocxText(file), items: [] as TextItem[], pageWidth: 595, photo: null as string | null };
+  }
+  return extractPdfContents(file);
+}
+
+function parseExtracted(rawText: string, items: TextItem[], pageWidth: number, photo: string | null) {
+  const parsed = parseCv(rawText, items, pageWidth, photo);
   const resume = cvDataToResume(parsed);
-  resume.raw_text = pages.join("\n\n");
+  resume.raw_text = rawText;
   if (photo) resume.identite.photo_url = photo;
   return resume;
 }
 
-export async function extractResumeInBrowser(file: File): Promise<ResumeData> {
-  const lower = file.name.toLowerCase();
-  let resume: ResumeData;
-  if (lower.endsWith(".txt")) {
-    resume = cvDataToResume(parseCv(await file.text(), []));
-  } else if (lower.endsWith(".docx")) {
-    resume = cvDataToResume(parseCv(await extractDocxText(file), []));
-  } else if (lower.endsWith(".pdf")) {
-    resume = await extractPdfResume(file);
-  } else if (lower.endsWith(".doc")) {
-    throw new Error("Enregistrez le fichier Word au format .docx, puis renvoyez-le.");
-  } else {
-    throw new Error("Envoyez un PDF, un fichier Word (.docx) ou un fichier texte.");
+export async function readUploadedCv(file: File): Promise<UploadedCvRead> {
+  const extracted = await extractRawContents(file);
+  let resume = emptyResume();
+  try {
+    resume = parseExtracted(extracted.rawText, extracted.items, extracted.pageWidth, extracted.photo);
+  } catch {
+    resume.raw_text = extracted.rawText;
+    if (extracted.photo) resume.identite.photo_url = extracted.photo;
   }
-  return cleanResume(resume).resume;
+  resume.raw_text = extracted.rawText || resume.raw_text;
+  if (extracted.photo) resume.identite.photo_url = extracted.photo;
+  return { rawText: extracted.rawText, photo: extracted.photo, resume };
+}
+
+export async function extractResumeInBrowser(file: File): Promise<ResumeData> {
+  const uploaded = await readUploadedCv(file);
+  return preserveOriginalWriting(uploaded.resume, uploaded.rawText);
+}
+
+export function uploadAlerts(resume: ResumeData) {
+  return validateResume(resume);
 }

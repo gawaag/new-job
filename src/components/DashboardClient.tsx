@@ -6,6 +6,7 @@ import { currentAccount } from "@/lib/client-auth";
 import { DossierTools } from "@/components/cv/DossierTools";
 import { useSitePrefs } from "@/components/SitePrefs";
 import { loadJobState, loadManualJobs, loadResume } from "@/lib/client-store";
+import { isOriginalCvMode } from "@/lib/original-cv";
 import { blockFilled } from "@/lib/resume";
 import type { Job } from "@/lib/types";
 
@@ -22,7 +23,8 @@ export function DashboardClient() {
     const state = loadJobState();
     setName(account?.name || resume.identite.prenom || "");
     const blocks = ["identite", "contact", "experiences", "formations", "competences", "langues"] as const;
-    setFilled(blocks.filter((id) => blockFilled(resume, id)).length);
+    const filledBlocks = blocks.filter((id) => blockFilled(resume, id)).length;
+    setFilled(isOriginalCvMode() ? Math.max(filledBlocks, 1) : filledBlocks);
     fetch("/jobs.json")
       .then((res) => res.json())
       .then((payload: { jobs?: Array<Job & { id: number }> }) => {
