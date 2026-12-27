@@ -619,7 +619,8 @@ html[data-theme="dark"] .kw-missing { background: #3b2a16; color: #fdba74; }
   cursor: pointer;
   padding: 0;
 }
-.jobs-custom-company {
+.jobs-custom-company,
+.jobs-title-filter {
   max-width: 700px;
 }
 .jobs-grid {

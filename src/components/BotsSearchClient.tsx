@@ -4,8 +4,18 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { LiveSearchProgress } from "@/components/LiveSearchProgress";
 import { SearchPanel } from "@/components/SearchPanel";
+import { TitleWordsFilter } from "@/components/TitleWordsFilter";
 import { useSitePrefs } from "@/components/SitePrefs";
+import { canLaunchScrape, currentUserId } from "@/lib/client-auth";
 import { loadManualJobs, loadSearch, saveSearch } from "@/lib/client-store";
+import {
+  loadTitleFilterEnabled,
+  loadTitleWordsText,
+  parseTitleWords,
+  titleFilterEnabledKey,
+  titleHasExcludedWord,
+  titleWordsStorageKey,
+} from "@/lib/title-words-filter";
 import { useLiveSearch } from "@/lib/use-live-search";
 import {
   emptySearch,
@@ -38,6 +48,11 @@ export function BotsSearchClient() {
   const [launched, setLaunched] = useState(false);
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
   const [ownerMessage, setOwnerMessage] = useState("");
+  const [userId, setUserId] = useState("");
+  const [ownerCanScrape, setOwnerCanScrape] = useState(false);
+  const [excludeTitleWords, setExcludeTitleWords] = useState(true);
+  const [titleWordsText, setTitleWordsText] = useState("responsable, chef, directeur, manager");
+  const [prefsReady, setPrefsReady] = useState(false);
 
   function reloadJobs() {
     fetch(`/jobs.json?t=${Date.now()}`)
@@ -53,18 +68,47 @@ export function BotsSearchClient() {
   const live = useLiveSearch(reloadJobs);
 
   useEffect(() => {
+    const syncAccount = () => {
+      const accountId = currentUserId();
+      setUserId(accountId);
+      setOwnerCanScrape(canLaunchScrape());
+      setExcludeTitleWords(loadTitleFilterEnabled(accountId));
+      setTitleWordsText(loadTitleWordsText(accountId));
+      setPrefsReady(true);
+    };
+    syncAccount();
     setCriteria(loadSearch());
     setDateFilter(loadDateFilter());
     setLaunched(window.localStorage.getItem(LAUNCH_KEY) === "1");
     reloadJobs();
+    window.addEventListener("offrescv-auth", syncAccount);
+    return () => window.removeEventListener("offrescv-auth", syncAccount);
   }, []);
 
-  const visibleJobs = useMemo(() => {
+  useEffect(() => {
+    if (!prefsReady) return;
+    window.localStorage.setItem(titleFilterEnabledKey(userId), excludeTitleWords ? "1" : "0");
+    window.localStorage.setItem(titleWordsStorageKey(userId), titleWordsText);
+  }, [prefsReady, userId, excludeTitleWords, titleWordsText]);
+
+  const titleWords = useMemo(() => parseTitleWords(titleWordsText), [titleWordsText]);
+
+  const searchedJobs = useMemo(() => {
     return jobs.filter((job) => {
       if (launched && !jobMatchesSearch(job, criteria)) return false;
       return jobMatchesDate(job, dateFilter);
     });
   }, [jobs, launched, criteria, dateFilter]);
+
+  const titleHiddenCount = useMemo(() => {
+    if (!excludeTitleWords) return 0;
+    return searchedJobs.filter((job) => titleHasExcludedWord(job.title, titleWords)).length;
+  }, [searchedJobs, excludeTitleWords, titleWords]);
+
+  const visibleJobs = useMemo(() => {
+    if (!excludeTitleWords) return searchedJobs;
+    return searchedJobs.filter((job) => !titleHasExcludedWord(job.title, titleWords));
+  }, [searchedJobs, excludeTitleWords, titleWords]);
 
   const missingDateCount = useMemo(() => jobs.filter((job) => !parsePostedAt(job.posted_at)).length, [jobs]);
 
@@ -79,7 +123,7 @@ export function BotsSearchClient() {
     setCriteria(withDate);
     setLaunched(true);
     persist(withDate, true, dateFilter);
-    void live.launchLive(withDate);
+    if (ownerCanScrape) void live.launchLive(withDate);
   }
 
   function reset() {
@@ -108,12 +152,22 @@ export function BotsSearchClient() {
         onDateFilterChange={changeDate}
         onLaunch={launch}
         onReset={reset}
+        canLaunchLive={ownerCanScrape}
       />
-      <LiveSearchProgress
-        localApp={live.localApp}
-        workerReady={live.workerReady}
-        status={live.status}
-        notice={live.notice}
+      {ownerCanScrape ? (
+        <LiveSearchProgress
+          localApp={live.localApp}
+          workerReady={live.workerReady}
+          status={live.status}
+          notice={live.notice}
+        />
+      ) : null}
+      <TitleWordsFilter
+        enabled={excludeTitleWords}
+        wordsText={titleWordsText}
+        hiddenCount={titleHiddenCount}
+        onEnabledChange={setExcludeTitleWords}
+        onWordsTextChange={setTitleWordsText}
       />
       {error ? <p className="error">{error}</p> : null}
       {!ready ? (
@@ -143,29 +197,31 @@ export function BotsSearchClient() {
           })}
         </div>
       )}
-      <article className="card stack">
-        <h2>{t("ownerTitle")}</h2>
-        <p className="muted">{t("ownerLead")}</p>
-        <button
-          className="btn secondary"
-          type="button"
-          onClick={() => {
-            const saved = { ...criteria, posted: dateFilter };
-            saveSearch(saved);
-            const blob = new Blob([JSON.stringify(saved, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "scrape-criteria.json";
-            link.click();
-            URL.revokeObjectURL(url);
-            setOwnerMessage(t("ownerSaved"));
-          }}
-        >
-          {t("ownerSave")}
-        </button>
-        {ownerMessage ? <p className="muted">{ownerMessage}</p> : null}
-      </article>
+      {ownerCanScrape ? (
+        <article className="card stack">
+          <h2>{t("ownerTitle")}</h2>
+          <p className="muted">{t("ownerLead")}</p>
+          <button
+            className="btn secondary"
+            type="button"
+            onClick={() => {
+              const saved = { ...criteria, posted: dateFilter };
+              saveSearch(saved);
+              const blob = new Blob([JSON.stringify(saved, null, 2)], { type: "application/json" });
+              const url = URL.createObjectURL(blob);
+              const link = document.createElement("a");
+              link.href = url;
+              link.download = "scrape-criteria.json";
+              link.click();
+              URL.revokeObjectURL(url);
+              setOwnerMessage(t("ownerSaved"));
+            }}
+          >
+            {t("ownerSave")}
+          </button>
+          {ownerMessage ? <p className="muted">{ownerMessage}</p> : null}
+        </article>
+      ) : null}
     </div>
   );
 }

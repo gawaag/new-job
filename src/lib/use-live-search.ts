@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { canLaunchScrape } from "./client-auth";
 import {
   fetchLiveStatus,
   isLocalApp,
@@ -52,6 +53,10 @@ export function useLiveSearch(onJobsUpdated: () => void) {
   }
 
   async function launchLive(criteria: SearchCriteria) {
+    if (!canLaunchScrape()) {
+      setNotice("Seul le compte propriétaire peut lancer une recherche en direct.");
+      return;
+    }
     if (!isLocalApp()) {
       setNotice("La recherche en direct fonctionne seulement dans l'application locale. Collez l'offre à la main.");
       return;

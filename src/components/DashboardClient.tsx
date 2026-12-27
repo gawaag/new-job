@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { currentAccount } from "@/lib/client-auth";
+import { canLaunchScrape, currentAccount } from "@/lib/client-auth";
 import { DossierTools } from "@/components/cv/DossierTools";
 import { useSitePrefs } from "@/components/SitePrefs";
 import { loadJobState, loadManualJobs, loadResume } from "@/lib/client-store";
@@ -16,8 +16,17 @@ export function DashboardClient() {
   const [filled, setFilled] = useState(0);
   const [openJobs, setOpenJobs] = useState(0);
   const [kept, setKept] = useState(0);
+  const [ownerCanScrape, setOwnerCanScrape] = useState(false);
 
   useEffect(() => {
+    const syncAccount = () => {
+      const account = currentAccount();
+      const resume = loadResume();
+      setName(account?.name || resume.identite.prenom || "");
+      setOwnerCanScrape(canLaunchScrape());
+    };
+    syncAccount();
+    window.addEventListener("offrescv-auth", syncAccount);
     const account = currentAccount();
     const resume = loadResume();
     const state = loadJobState();
@@ -37,6 +46,7 @@ export function DashboardClient() {
         setOpenJobs(0);
         setKept(0);
       });
+    return () => window.removeEventListener("offrescv-auth", syncAccount);
   }, []);
 
   return (
@@ -75,7 +85,7 @@ export function DashboardClient() {
           <h2>{t("navSearch")}</h2>
           <p>{t("dashSearchBody")}</p>
           <Link className="btn secondary" href="/bots">
-            {t("dashLaunchSearch")}
+            {ownerCanScrape ? t("dashLaunchSearch") : t("dashFilterSearch")}
           </Link>
         </article>
       </div>

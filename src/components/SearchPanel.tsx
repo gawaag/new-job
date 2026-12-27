@@ -32,6 +32,7 @@ type SearchPanelProps = {
   onDateFilterChange: (next: DateFilter) => void;
   onLaunch: (next: SearchCriteria) => void;
   onReset: () => void;
+  canLaunchLive: boolean;
 };
 
 export function SearchPanel({
@@ -45,6 +46,7 @@ export function SearchPanel({
   onDateFilterChange,
   onLaunch,
   onReset,
+  canLaunchLive,
 }: SearchPanelProps) {
   const { t, lang } = useSitePrefs();
 
@@ -82,8 +84,9 @@ export function SearchPanel({
       </article>
 
       <form className="card stack" onSubmit={onSubmit}>
-        <h2>{t("searchLaunchTitle")}</h2>
-        <p className="muted">{t("searchLaunchLead")}</p>
+        <h2>{canLaunchLive ? t("searchLaunchTitle") : t("searchFilterTitle")}</h2>
+        <p className="muted">{canLaunchLive ? t("searchLaunchLead") : t("searchFilterLead")}</p>
+        {!canLaunchLive ? <p className="muted">{t("searchOwnerOnly")}</p> : null}
         <div className="search-fields">
           <label>
             {t("searchWhat")}
@@ -135,7 +138,7 @@ export function SearchPanel({
         </div>
         <div className="toolbar search-actions">
           <button className="btn search-launch" type="submit">
-            {t("searchLaunch")}
+            {canLaunchLive ? t("searchLaunch") : t("searchFilter")}
           </button>
           <button className="btn secondary" type="button" onClick={onReset}>
             {t("searchShowAll")}

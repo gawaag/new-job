@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { LiveSearchProgress } from "@/components/LiveSearchProgress";
 import { SearchPanel } from "@/components/SearchPanel";
+import { TitleWordsFilter } from "@/components/TitleWordsFilter";
 import { useSitePrefs } from "@/components/SitePrefs";
-import { currentUserId } from "@/lib/client-auth";
+import { canLaunchScrape, currentUserId } from "@/lib/client-auth";
 import { addManualJob, loadJobState, loadManualJobs, loadResume, loadSearch, saveJobState, saveSearch, type JobState } from "@/lib/client-store";
 import { useLiveSearch } from "@/lib/use-live-search";
 import { emptySearch, jobMatchesDate, jobMatchesSearch, parsePostedAt, type DateFilter } from "@/lib/job-search";
@@ -13,6 +14,14 @@ import { structureOffer } from "@/lib/job-structure";
 import { scoreJob } from "@/lib/match";
 import { isRestrictedJob, normalizeRestrictedText } from "@/lib/restricted-jobs-filter";
 import { resumeToCvData } from "@/lib/resume";
+import {
+  loadTitleFilterEnabled,
+  loadTitleWordsText,
+  parseTitleWords,
+  titleFilterEnabledKey,
+  titleHasExcludedWord,
+  titleWordsStorageKey,
+} from "@/lib/title-words-filter";
 import type { Job, JobStatus, SearchCriteria } from "@/lib/types";
 
 const DATE_KEY = "offrescv.dateFilter";
@@ -97,6 +106,10 @@ export function JobsClient() {
   const [userId, setUserId] = useState("");
   const [excludeRestricted, setExcludeRestricted] = useState(true);
   const [excludedCompaniesText, setExcludedCompaniesText] = useState("");
+  const [excludeTitleWords, setExcludeTitleWords] = useState(true);
+  const [titleWordsText, setTitleWordsText] = useState("responsable, chef, directeur, manager");
+  const [ownerCanScrape, setOwnerCanScrape] = useState(false);
+  const [prefsReady, setPrefsReady] = useState(false);
 
   function reloadJobs() {
     fetch(`/jobs.json?t=${Date.now()}`)
@@ -112,18 +125,27 @@ export function JobsClient() {
   const live = useLiveSearch(reloadJobs);
 
   useEffect(() => {
-    const accountId = currentUserId();
-    setUserId(accountId);
+    const syncAccount = () => {
+      const accountId = currentUserId();
+      setUserId(accountId);
+      setOwnerCanScrape(canLaunchScrape());
+      setExcludeTitleWords(loadTitleFilterEnabled(accountId));
+      setTitleWordsText(loadTitleWordsText(accountId));
+      if (accountId) {
+        setExcludeRestricted(window.localStorage.getItem(restrictedStorageKey(accountId)) !== "0");
+        setExcludedCompaniesText(window.localStorage.getItem(companiesStorageKey(accountId)) || "");
+      }
+      setPrefsReady(true);
+    };
+    syncAccount();
     setState(loadJobState());
     setCv(resumeToCvData(loadResume()));
     setCriteria(loadSearch());
     setDateFilter(loadDateFilter());
     setLaunched(window.localStorage.getItem(LAUNCH_KEY) === "1");
-    if (accountId) {
-      setExcludeRestricted(window.localStorage.getItem(restrictedStorageKey(accountId)) !== "0");
-      setExcludedCompaniesText(window.localStorage.getItem(companiesStorageKey(accountId)) || "");
-    }
     reloadJobs();
+    window.addEventListener("offrescv-auth", syncAccount);
+    return () => window.removeEventListener("offrescv-auth", syncAccount);
   }, []);
 
   useEffect(() => {
@@ -136,11 +158,18 @@ export function JobsClient() {
     window.localStorage.setItem(companiesStorageKey(userId), excludedCompaniesText);
   }, [userId, excludedCompaniesText]);
 
+  useEffect(() => {
+    if (!prefsReady) return;
+    window.localStorage.setItem(titleFilterEnabledKey(userId), excludeTitleWords ? "1" : "0");
+    window.localStorage.setItem(titleWordsStorageKey(userId), titleWordsText);
+  }, [prefsReady, userId, excludeTitleWords, titleWordsText]);
+
   const excludedCompanies = useMemo(() => parseExcludedCompanies(excludedCompaniesText), [excludedCompaniesText]);
   const excludedCompaniesNormalized = useMemo(
     () => excludedCompanies.map((item) => normalizeRestrictedText(item)).filter(Boolean),
     [excludedCompanies],
   );
+  const titleWords = useMemo(() => parseTitleWords(titleWordsText), [titleWordsText]);
 
   const rows = useMemo(() => {
     return jobs
@@ -170,15 +199,25 @@ export function JobsClient() {
       .sort((a, b) => b.match_score - a.match_score);
   }, [jobs, state, cv, launched, criteria, dateFilter, excludedCompanies, excludedCompaniesNormalized]);
 
+  const titleHiddenCount = useMemo(() => {
+    if (!excludeTitleWords) return 0;
+    return rows.filter((job) => titleHasExcludedWord(job.title, titleWords)).length;
+  }, [rows, excludeTitleWords, titleWords]);
+
+  const afterTitleRows = useMemo(() => {
+    if (!excludeTitleWords) return rows;
+    return rows.filter((job) => !titleHasExcludedWord(job.title, titleWords));
+  }, [rows, excludeTitleWords, titleWords]);
+
   const restrictedHiddenCount = useMemo(() => {
     if (!excludeRestricted) return 0;
-    return rows.filter((job) => job.restrictedInfo.restricted || job.customExcluded).length;
-  }, [rows, excludeRestricted]);
+    return afterTitleRows.filter((job) => job.restrictedInfo.restricted || job.customExcluded).length;
+  }, [afterTitleRows, excludeRestricted]);
 
   const filteredRows = useMemo(() => {
-    if (!excludeRestricted) return rows;
-    return rows.filter((job) => !job.restrictedInfo.restricted && !job.customExcluded);
-  }, [rows, excludeRestricted]);
+    if (!excludeRestricted) return afterTitleRows;
+    return afterTitleRows.filter((job) => !job.restrictedInfo.restricted && !job.customExcluded);
+  }, [afterTitleRows, excludeRestricted]);
 
   const visibleRows = useMemo(() => {
     if (statusFilter === "all") return filteredRows;
@@ -231,12 +270,13 @@ export function JobsClient() {
           setDateFilter(next);
           persistSearch({ ...criteria, posted: next }, launched, next);
         }}
+        canLaunchLive={ownerCanScrape}
         onLaunch={(next) => {
           const withDate = { ...next, posted: dateFilter };
           setCriteria(withDate);
           setLaunched(true);
           persistSearch(withDate, true, dateFilter);
-          void live.launchLive(withDate);
+          if (ownerCanScrape) void live.launchLive(withDate);
         }}
         onReset={() => {
           const cleared = emptySearch();
@@ -246,11 +286,20 @@ export function JobsClient() {
           persistSearch(cleared, false, "all");
         }}
       />
-      <LiveSearchProgress
-        localApp={live.localApp}
-        workerReady={live.workerReady}
-        status={live.status}
-        notice={live.notice}
+      {ownerCanScrape ? (
+        <LiveSearchProgress
+          localApp={live.localApp}
+          workerReady={live.workerReady}
+          status={live.status}
+          notice={live.notice}
+        />
+      ) : null}
+      <TitleWordsFilter
+        enabled={excludeTitleWords}
+        wordsText={titleWordsText}
+        hiddenCount={titleHiddenCount}
+        onEnabledChange={setExcludeTitleWords}
+        onWordsTextChange={setTitleWordsText}
       />
       {error ? <p className="error">{error}</p> : null}
       {!ready ? (

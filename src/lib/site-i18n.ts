@@ -56,7 +56,7 @@ export const SITE_COPY = {
     cvLead: "Déposez votre CV, puis gardez-le tel quel ou ouvrez-le dans l'éditeur. Rien n'est inventé.",
     jobsTitle: "Offres",
     jobsLead:
-      "Lancez une recherche, filtrez par date de publication, puis suivez chaque offre : à postuler, candidature envoyée, relance, entretien, puis refus ou offre.",
+      "Filtrez les offres publiées par date, masquez les titres trop élevés, puis suivez chaque offre : à postuler, candidature envoyée, relance, entretien, puis refus ou offre.",
     trainingTitle: "Formation",
     trainingLead:
       "Catalogue de cours pour l'audit, le contrôle de gestion, SAP, Anaplan, Excel, Power BI et Power Query. Les jeux de données Hyperysco Industrie SAS sont fictifs et servent uniquement à s'entraîner.",
@@ -64,7 +64,7 @@ export const SITE_COPY = {
     dashboardLead: "Votre CV, vos offres et la recherche, au même endroit.",
     searchTitle: "Recherche",
     searchLead:
-      "Choisissez une recherche prête, ou indiquez le poste, la ville, le contrat et la période, puis lancez la recherche. En local, de nouvelles offres publiques sont lues. Sur le site hébergé, la liste déjà publiée est filtrée.",
+      "Choisissez une recherche prête, ou indiquez le poste, la ville, le contrat et la période. La liste déjà publiée est filtrée. Seul le compte propriétaire peut lancer une lecture de nouvelles offres, et seulement dans l'application locale.",
     loginTitle: "Me connecter",
     loginLead: "Connectez-vous à votre compte New Job.",
     loginNoAccount: "Pas encore de compte ?",
@@ -91,8 +91,9 @@ export const SITE_COPY = {
     dashCvEmpty: "Complétez votre profil pour préparer les candidatures.",
     dashOpenCv: "Ouvrir Mon CV",
     dashJobsBody: "Parcourez la liste, gardez les offres utiles, puis ouvrez l'annonce d'origine.",
-    dashSearchBody: "Choisissez une recherche prête, filtrez par date, puis lancez la recherche sur les offres déjà publiées.",
+    dashSearchBody: "Choisissez une recherche prête, filtrez par date, puis parcourez les offres déjà publiées.",
     dashLaunchSearch: "Lancer une recherche",
+    dashFilterSearch: "Filtrer les offres",
     jobsPasteTitle: "Coller une offre manuellement",
     jobsPasteLead: "Utile pour une offre vue sur APEC, Indeed, JobTeaser ou Welcome to the Jungle. Rien n'est envoyé à un serveur.",
     jobsTitleField: "Titre",
@@ -122,6 +123,13 @@ export const SITE_COPY = {
     jobsExcludeCompanies: "Entreprises à exclure",
     jobsExcludeCompaniesPh: "Ex. entreprise A, entreprise B",
     jobsExcludeCompaniesHelp: "Séparez avec des virgules, points-virgules ou retours à la ligne.",
+    jobsExcludeTitles: "Masquer les titres avec certains mots",
+    jobsExcludeTitlesWords: "Mots à masquer dans le titre",
+    jobsExcludeTitlesPh: "responsable, chef, directeur, manager",
+    jobsExcludeTitlesHelp:
+      "Par défaut : responsable, chef, directeur, manager. Ajoutez d'autres mots, séparés par des virgules. La liste est gardée pour ce compte dans ce navigateur.",
+    jobsTitleHiddenOne: "offre masquée par le filtre de titre",
+    jobsTitleHiddenMany: "offres masquées par le filtre de titre",
     jobsRestrictedBadge: "Réservé FR/Défense",
     jobsExcludedCompanyBadge: "Entreprise exclue",
     jobsKeep: "Garder",
@@ -132,7 +140,13 @@ export const SITE_COPY = {
     searchPresetsLead: "Cliquez sur une recherche pour remplir les champs et afficher les offres correspondantes.",
     searchLaunchTitle: "Lancer une recherche",
     searchLaunchLead:
-      "Choisissez d'abord la période, puis lancez la recherche. En local, seules les offres de cette période sont lues. Sur le site hébergé, la liste déjà publiée est filtrée.",
+      "Choisissez d'abord la période, puis lancez la recherche. En local, seules les offres de cette période sont lues. Sur le site hébergé, la liste déjà publiée est filtrée. Le site Netlify ne peut pas lire les sites d'emploi tout seul.",
+    searchFilterTitle: "Filtrer les offres",
+    searchFilterLead:
+      "Choisissez d'abord la période, puis affichez les offres déjà publiées. La lecture de nouvelles offres est réservée au compte propriétaire, dans l'application locale.",
+    searchFilter: "Afficher les offres",
+    searchOwnerOnly:
+      "Seul le compte propriétaire peut lancer une recherche en direct. Vous pouvez filtrer la liste déjà publiée.",
     searchWhat: "Poste ou mots-clés",
     searchWhatPh: "contrôleur de gestion",
     searchCity: "Ville",
@@ -156,7 +170,7 @@ export const SITE_COPY = {
     searchGroupCombo: "Combinaison",
     searchLiveTitle: "Recherche en direct",
     searchLiveHosted:
-      "La recherche en direct fonctionne seulement dans l'application locale, sur http://localhost:3001. Sur le site hébergé, collez l'offre à la main.",
+      "La recherche en direct fonctionne seulement dans l'application locale, sur http://localhost:3001. Le site Netlify est statique : il ne lit pas les sites d'emploi. Un VPN sur l'ordinateur ne change pas cela. Sur le site hébergé, collez l'offre à la main.",
     searchLiveWorker:
       "Le lecteur local n'est pas démarré. Relancez la recherche locale sur cet ordinateur, puis recliquez sur Lancer la recherche.",
     ownerTitle: "Pour le propriétaire",
@@ -262,7 +276,7 @@ export const SITE_COPY = {
     cvLead: "Upload your CV, then keep it as-is or open it in the editor. Nothing is invented.",
     jobsTitle: "Jobs",
     jobsLead:
-      "Start a search, filter by posting date, then follow each job: to apply, application sent, follow-up, interview, then rejection or offer.",
+      "Filter published jobs by date, hide high-level titles, then follow each job: to apply, application sent, follow-up, interview, then rejection or offer.",
     trainingTitle: "Training",
     trainingLead:
       "Course catalog for audit, management control, SAP, Anaplan, Excel, Power BI and Power Query. The Hyperysco Industrie SAS datasets are fictional and only for practice.",
@@ -270,7 +284,7 @@ export const SITE_COPY = {
     dashboardLead: "Your CV, your jobs and search, in one place.",
     searchTitle: "Search",
     searchLead:
-      "Choose a ready search, or enter the role, city, contract and period, then start the search. Locally, new public jobs are read. On the hosted site, the already published list is filtered.",
+      "Choose a ready search, or enter the role, city, contract and period. The already published list is filtered. Only the owner account can start a live read of new jobs, and only in the local app.",
     loginTitle: "Sign in",
     loginLead: "Sign in to your New Job account.",
     loginNoAccount: "No account yet?",
@@ -297,8 +311,9 @@ export const SITE_COPY = {
     dashCvEmpty: "Complete your profile to prepare applications.",
     dashOpenCv: "Open My CV",
     dashJobsBody: "Browse the list, keep useful jobs, then open the original listing.",
-    dashSearchBody: "Choose a ready search, filter by date, then search the already published jobs.",
+    dashSearchBody: "Choose a ready search, filter by date, then browse the already published jobs.",
     dashLaunchSearch: "Start a search",
+    dashFilterSearch: "Filter jobs",
     jobsPasteTitle: "Paste a job by hand",
     jobsPasteLead: "Useful for a job seen on APEC, Indeed, JobTeaser or Welcome to the Jungle. Nothing is sent to a server.",
     jobsTitleField: "Title",
@@ -328,6 +343,13 @@ export const SITE_COPY = {
     jobsExcludeCompanies: "Excluded companies",
     jobsExcludeCompaniesPh: "Ex. company A, company B",
     jobsExcludeCompaniesHelp: "Separate with commas, semicolons, or line breaks.",
+    jobsExcludeTitles: "Hide titles that contain certain words",
+    jobsExcludeTitlesWords: "Words to hide in the title",
+    jobsExcludeTitlesPh: "responsable, chef, directeur, manager",
+    jobsExcludeTitlesHelp:
+      "Default: responsable, chef, directeur, manager. Add other words, separated by commas. The list is kept for this account in this browser.",
+    jobsTitleHiddenOne: "job hidden by the title filter",
+    jobsTitleHiddenMany: "jobs hidden by the title filter",
     jobsRestrictedBadge: "FR/Defense restricted",
     jobsExcludedCompanyBadge: "Excluded company",
     jobsKeep: "Keep",
@@ -338,7 +360,13 @@ export const SITE_COPY = {
     searchPresetsLead: "Click a search to fill the fields and show matching jobs.",
     searchLaunchTitle: "Start a search",
     searchLaunchLead:
-      "Choose the period first, then start the search. Locally, only jobs from that period are read. On the hosted site, the already published list is filtered.",
+      "Choose the period first, then start the search. Locally, only jobs from that period are read. On the hosted site, the already published list is filtered. The Netlify site cannot read job boards by itself.",
+    searchFilterTitle: "Filter jobs",
+    searchFilterLead:
+      "Choose the period first, then show the already published jobs. Reading new jobs is reserved for the owner account, in the local app.",
+    searchFilter: "Show jobs",
+    searchOwnerOnly:
+      "Only the owner account can start a live search. You can filter the already published list.",
     searchWhat: "Role or keywords",
     searchWhatPh: "management controller",
     searchCity: "City",
@@ -362,7 +390,7 @@ export const SITE_COPY = {
     searchGroupCombo: "Combination",
     searchLiveTitle: "Live search",
     searchLiveHosted:
-      "Live search only works in the local app, on http://localhost:3001. On the hosted site, paste the job by hand.",
+      "Live search only works in the local app, on http://localhost:3001. The Netlify site is static: it does not read job boards. A VPN on the computer does not change that. On the hosted site, paste the job by hand.",
     searchLiveWorker:
       "The local reader is not started. Restart local search on this computer, then click Start the search again.",
     ownerTitle: "For the owner",

@@ -157,6 +157,14 @@ export function currentUserId() {
   return currentAccount()?.id || "";
 }
 
+/** Only this signed-in account may start a live scrape. */
+export const SCRAPE_OWNER_EMAIL = "aminechebaibi@gmail.com";
+
+export function canLaunchScrape() {
+  const email = currentAccount()?.email?.trim().toLowerCase() || "";
+  return email === SCRAPE_OWNER_EMAIL;
+}
+
 export async function registerAccount(email: string, password: string, name: string) {
   if (hasHostedAuthConfig()) {
     return registerHostedAccount(email, password, name);
