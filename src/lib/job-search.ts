@@ -2,6 +2,8 @@ import type { DateFilter, Job, SearchCriteria } from "./types";
 
 export type { DateFilter };
 
+export type OfferSort = "newest" | "oldest";
+
 export type SearchPreset = {
   id: string;
   label: string;
@@ -205,6 +207,29 @@ export function parsePostedAt(raw: string | undefined, now = new Date()): Date |
 export function normalizeDateFilter(value: unknown): DateFilter {
   if (value === "today" || value === "yesterday" || value === "week" || value === "month") return value;
   return "all";
+}
+
+export function normalizeOfferSort(value: unknown): OfferSort {
+  return value === "oldest" ? "oldest" : "newest";
+}
+
+export function jobOfferDate(job: Pick<Job, "posted_at" | "scraped_at">, now = new Date()): Date | null {
+  return parsePostedAt(job.posted_at, now) || parsePostedAt(job.scraped_at, now);
+}
+
+export function compareJobsByDate(
+  a: Pick<Job, "posted_at" | "scraped_at"> & { id?: number },
+  b: Pick<Job, "posted_at" | "scraped_at"> & { id?: number },
+  sort: OfferSort,
+  now = new Date(),
+) {
+  const aTime = jobOfferDate(a, now)?.getTime() ?? null;
+  const bTime = jobOfferDate(b, now)?.getTime() ?? null;
+  if (aTime == null && bTime == null) return (b.id ?? 0) - (a.id ?? 0);
+  if (aTime == null) return 1;
+  if (bTime == null) return -1;
+  if (aTime !== bTime) return sort === "newest" ? bTime - aTime : aTime - bTime;
+  return (b.id ?? 0) - (a.id ?? 0);
 }
 
 export function jobMatchesDate(job: Pick<Job, "posted_at">, filter: DateFilter, now = new Date()) {

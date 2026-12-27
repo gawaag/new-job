@@ -108,6 +108,69 @@ function builtInAccounts(): LocalAccount[] {
   return [OWNER_ACCOUNT];
 }
 
+function isLocalBrowserHost() {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname;
+  return host === "localhost" || host === "127.0.0.1";
+}
+
+/** Demo logins work only in the local app, never on the hosted Netlify site. */
+export function isLocalDemoLoginEnabled() {
+  return isLocalBrowserHost();
+}
+
+const LOCAL_DEMO_ACCOUNTS = [
+  {
+    id: "demo_test_local",
+    email: "test.local@example.com",
+    name: "Compte test local",
+    password: "demo-demo",
+  },
+  {
+    id: "demo_amine",
+    email: "amine@exemple.local",
+    name: "Compte exemple",
+    password: "demo-demo",
+  },
+  {
+    id: "demo_autre",
+    email: "autre@exemple.local",
+    name: "Autre compte",
+    password: "demo-demo",
+  },
+] as const;
+
+function isLocalDemoEmail(email: string) {
+  return LOCAL_DEMO_ACCOUNTS.some((item) => item.email === email);
+}
+
+function readLocalSessionAccount(): LocalAccount | null {
+  if (typeof window === "undefined") return null;
+  const id = window.localStorage.getItem(SESSION_KEY);
+  if (!id) return null;
+  return mergeBuiltInAccounts(readAccounts()).find((item) => item.id === id) || null;
+}
+
+async function seedLocalDemoAccounts() {
+  const accounts = mergeBuiltInAccounts(readAccounts());
+  for (const item of LOCAL_DEMO_ACCOUNTS) {
+    const existing = accounts.find((account) => account.email === item.email);
+    if (existing) {
+      existing.id = item.id;
+      existing.name = item.name;
+      existing.passwordHash = await hashPassword(item.password);
+      continue;
+    }
+    accounts.push({
+      id: item.id,
+      email: item.email,
+      name: item.name,
+      passwordHash: await hashPassword(item.password),
+    });
+  }
+  writeAccounts(accounts);
+}
+
 function mergeBuiltInAccounts(accounts: LocalAccount[]) {
   const next = [...accounts];
   for (const builtIn of builtInAccounts()) {
@@ -119,38 +182,26 @@ function mergeBuiltInAccounts(accounts: LocalAccount[]) {
 }
 
 export async function ensureDemoAccounts() {
+  if (typeof window === "undefined") return;
+  if (isLocalDemoLoginEnabled() || !hasHostedAuthConfig()) {
+    await seedLocalDemoAccounts();
+  }
   if (hasHostedAuthConfig()) {
     await syncHostedAccount();
-    return;
   }
-  if (typeof window === "undefined") return;
-  const accounts = mergeBuiltInAccounts(readAccounts());
-  const needed = [
-    { email: "amine@exemple.local", name: "Amine Chebaibi", password: "demo-demo" },
-    { email: "autre@exemple.local", name: "Autre compte", password: "demo-demo" },
-  ];
-  for (const item of needed) {
-    if (accounts.some((account) => account.email === item.email)) continue;
-    accounts.push({
-      id: `demo_${item.email.split("@")[0]}`,
-      email: item.email,
-      name: item.name,
-      passwordHash: await hashPassword(item.password),
-    });
-  }
-  writeAccounts(accounts);
 }
 
 export function currentAccount(): LocalAccount | null {
+  const local = readLocalSessionAccount();
+  if (isLocalDemoLoginEnabled() && local && isLocalDemoEmail(local.email)) {
+    return local;
+  }
   if (hasHostedAuthConfig()) {
     const cached = readCachedAccount();
     if (!cached) return null;
     return { ...cached, passwordHash: "" };
   }
-  if (typeof window === "undefined") return null;
-  const id = window.localStorage.getItem(SESSION_KEY);
-  if (!id) return null;
-  return mergeBuiltInAccounts(readAccounts()).find((item) => item.id === id) || null;
+  return local;
 }
 
 export function currentUserId() {
@@ -165,8 +216,26 @@ export function canLaunchScrape() {
   return email === SCRAPE_OWNER_EMAIL;
 }
 
+async function loginLocalAccount(email: string, password: string) {
+  await seedLocalDemoAccounts();
+  const clean = email.trim().toLowerCase();
+  const accounts = mergeBuiltInAccounts(readAccounts());
+  writeAccounts(accounts);
+  const account = accounts.find((item) => item.email === clean);
+  if (!account || !(await verifyPassword(password, account.passwordHash))) {
+    throw new Error("E-mail ou mot de passe incorrect.");
+  }
+  window.localStorage.setItem(SESSION_KEY, account.id);
+  queueSupportSnapshotSync(account.id);
+  window.dispatchEvent(new Event("offrescv-auth"));
+  return account;
+}
+
 export async function registerAccount(email: string, password: string, name: string) {
-  if (hasHostedAuthConfig()) {
+  if (hasHostedAuthConfig() && !isLocalDemoLoginEnabled()) {
+    return registerHostedAccount(email, password, name);
+  }
+  if (hasHostedAuthConfig() && isLocalDemoLoginEnabled() && !isLocalDemoEmail(email.trim().toLowerCase())) {
     return registerHostedAccount(email, password, name);
   }
   await ensureDemoAccounts();
@@ -188,24 +257,23 @@ export async function registerAccount(email: string, password: string, name: str
 }
 
 export async function loginAccount(email: string, password: string) {
+  const clean = email.trim().toLowerCase();
+  if (isLocalDemoLoginEnabled() && isLocalDemoEmail(clean)) {
+    return loginLocalAccount(clean, password);
+  }
   if (hasHostedAuthConfig()) {
     return loginHostedAccount(email, password);
   }
-  await ensureDemoAccounts();
-  const clean = email.trim().toLowerCase();
-  const accounts = mergeBuiltInAccounts(readAccounts());
-  writeAccounts(accounts);
-  const account = accounts.find((item) => item.email === clean);
-  if (!account || !(await verifyPassword(password, account.passwordHash))) {
-    throw new Error("E-mail ou mot de passe incorrect.");
-  }
-  window.localStorage.setItem(SESSION_KEY, account.id);
-  queueSupportSnapshotSync(account.id);
-  window.dispatchEvent(new Event("offrescv-auth"));
-  return account;
+  return loginLocalAccount(clean, password);
 }
 
 export function logoutAccount() {
+  const local = readLocalSessionAccount();
+  if (isLocalDemoLoginEnabled() && local && isLocalDemoEmail(local.email)) {
+    window.localStorage.removeItem(SESSION_KEY);
+    window.dispatchEvent(new Event("offrescv-auth"));
+    return;
+  }
   if (hasHostedAuthConfig()) {
     void logoutHostedAccount();
     return;
@@ -297,6 +365,7 @@ async function registerHostedAccount(email: string, password: string, name: stri
   if (error) throw new Error(error.message);
   const login = await supabase.auth.signInWithPassword({ email: clean, password });
   if (login.error) throw new Error(login.error.message);
+  window.localStorage.removeItem(SESSION_KEY);
   const account = await syncHostedAccount();
   if (!account) throw new Error("Impossible de finaliser la création du compte.");
   return account;
@@ -308,6 +377,7 @@ async function loginHostedAccount(email: string, password: string) {
   if (!supabase) throw new Error("Connexion hébergée indisponible.");
   const { error } = await supabase.auth.signInWithPassword({ email: clean, password });
   if (error) throw new Error("E-mail ou mot de passe incorrect.");
+  window.localStorage.removeItem(SESSION_KEY);
   const account = await syncHostedAccount();
   if (!account) throw new Error("Connexion impossible.");
   return account;

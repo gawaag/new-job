@@ -1,6 +1,61 @@
 import { cvDataToResume } from "./resume";
 import type { ResumeData } from "./types";
 
+export function demoLocalTestResume(): ResumeData {
+  return cvDataToResume({
+    name: "Camille Martin",
+    prenom: "Camille",
+    nom: "Martin",
+    professional_title: "Analyste financier",
+    email: "test.local@example.com",
+    phone: "06 00 00 00 00",
+    location: "Lyon, France",
+    linkedin: "",
+    photo: null,
+    summary:
+      "Profil fictif réservé aux essais locaux. Analyse de tableaux de bord, suivi budgétaire et préparation de reportings mensuels.",
+    skills: ["Excel", "Power BI", "Reporting"],
+    languages: ["Français : langue maternelle", "Anglais : niveau intermédiaire"],
+    strengths: [],
+    interests: [],
+    certifications: [],
+    education: [
+      {
+        degree: "Master Finance",
+        institution: "Université Exemple",
+        location: "Lyon",
+        year: "2022",
+      },
+    ],
+    experience: [
+      {
+        job_title: "Analyste financier",
+        company: "Société Exemple",
+        location: "Lyon",
+        start_date: "janv. 2023",
+        end_date: "déc. 2025",
+        bullets: [
+          "Préparation du reporting mensuel pour le suivi du budget.",
+          "Contrôle des écarts entre prévision et réalisé.",
+        ],
+      },
+    ],
+    raw_text: "",
+    layout: {
+      template: "maxime-navy",
+      color: "#1e3a5f",
+      fontSize: 10.5,
+      spacing: 1.4,
+      sectionOrder: ["profil", "experiences", "formations", "competences", "certifications", "langues", "atouts", "centres_interet"],
+      hiddenSections: [],
+      extraBlocks: [],
+      photoScale: 1,
+      photoX: 50,
+      photoY: 50,
+    },
+  });
+}
+
 export function demoAmineResume(): ResumeData {
   return cvDataToResume({
     name: "Amine Chebaibi",

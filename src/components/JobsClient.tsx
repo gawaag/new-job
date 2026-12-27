@@ -9,7 +9,16 @@ import { useSitePrefs } from "@/components/SitePrefs";
 import { canLaunchScrape, currentUserId } from "@/lib/client-auth";
 import { addManualJob, loadJobState, loadManualJobs, loadResume, loadSearch, saveJobState, saveSearch, type JobState } from "@/lib/client-store";
 import { useLiveSearch } from "@/lib/use-live-search";
-import { emptySearch, jobMatchesDate, jobMatchesSearch, parsePostedAt, type DateFilter } from "@/lib/job-search";
+import {
+  compareJobsByDate,
+  emptySearch,
+  jobMatchesDate,
+  jobMatchesSearch,
+  normalizeOfferSort,
+  parsePostedAt,
+  type DateFilter,
+  type OfferSort,
+} from "@/lib/job-search";
 import { structureOffer } from "@/lib/job-structure";
 import { scoreJob } from "@/lib/match";
 import { isRestrictedJob, normalizeRestrictedText } from "@/lib/restricted-jobs-filter";
@@ -25,6 +34,7 @@ import {
 import type { Job, JobStatus, SearchCriteria } from "@/lib/types";
 
 const DATE_KEY = "offrescv.dateFilter";
+const SORT_KEY = "offrescv.offerSort";
 const LAUNCH_KEY = "offrescv.searchLaunched";
 
 function loadDateFilter(): DateFilter {
@@ -32,6 +42,11 @@ function loadDateFilter(): DateFilter {
   const value = window.localStorage.getItem(DATE_KEY);
   if (value === "today" || value === "yesterday" || value === "week" || value === "month") return value;
   return "all";
+}
+
+function loadOfferSort(): OfferSort {
+  if (typeof window === "undefined") return "newest";
+  return normalizeOfferSort(window.localStorage.getItem(SORT_KEY));
 }
 
 type FeedJob = Job & { id: number };
@@ -102,6 +117,7 @@ export function JobsClient() {
   const [criteria, setCriteria] = useState<SearchCriteria>(emptySearch());
   const [launched, setLaunched] = useState(false);
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
+  const [offerSort, setOfferSort] = useState<OfferSort>("newest");
   const [statusFilter, setStatusFilter] = useState("all");
   const [userId, setUserId] = useState("");
   const [excludeRestricted, setExcludeRestricted] = useState(true);
@@ -142,6 +158,7 @@ export function JobsClient() {
     setCv(resumeToCvData(loadResume()));
     setCriteria(loadSearch());
     setDateFilter(loadDateFilter());
+    setOfferSort(loadOfferSort());
     setLaunched(window.localStorage.getItem(LAUNCH_KEY) === "1");
     reloadJobs();
     window.addEventListener("offrescv-auth", syncAccount);
@@ -195,8 +212,7 @@ export function JobsClient() {
       })
       .filter((job) => job.status !== "hidden")
       .filter((job) => (launched ? jobMatchesSearch(job, criteria) : true))
-      .filter((job) => jobMatchesDate(job, dateFilter))
-      .sort((a, b) => b.match_score - a.match_score);
+      .filter((job) => jobMatchesDate(job, dateFilter));
   }, [jobs, state, cv, launched, criteria, dateFilter, excludedCompanies, excludedCompaniesNormalized]);
 
   const titleHiddenCount = useMemo(() => {
@@ -220,11 +236,14 @@ export function JobsClient() {
   }, [afterTitleRows, excludeRestricted]);
 
   const visibleRows = useMemo(() => {
-    if (statusFilter === "all") return filteredRows;
     const column = COLUMNS.find((item) => item.id === statusFilter);
-    if (!column) return filteredRows;
-    return filteredRows.filter((job) => column.statuses.includes(job.status));
-  }, [filteredRows, statusFilter]);
+    const base =
+      statusFilter === "all" || !column
+        ? filteredRows
+        : filteredRows.filter((job) => column.statuses.includes(job.status));
+    const now = new Date();
+    return [...base].sort((a, b) => compareJobsByDate(a, b, offerSort, now));
+  }, [filteredRows, statusFilter, offerSort]);
   const missingDateCount = useMemo(() => jobs.filter((job) => !parsePostedAt(job.posted_at)).length, [jobs]);
   const visibleTotal = useMemo(
     () => jobs.filter((job) => (state[String(job.id)]?.status || "open") !== "hidden").length,
@@ -261,6 +280,7 @@ export function JobsClient() {
       <SearchPanel
         criteria={criteria}
         dateFilter={dateFilter}
+        offerSort={offerSort}
         launched={launched}
         resultCount={filteredRows.length}
         totalCount={visibleTotal}
@@ -269,6 +289,10 @@ export function JobsClient() {
         onDateFilterChange={(next) => {
           setDateFilter(next);
           persistSearch({ ...criteria, posted: next }, launched, next);
+        }}
+        onOfferSortChange={(next) => {
+          setOfferSort(next);
+          window.localStorage.setItem(SORT_KEY, next);
         }}
         canLaunchLive={ownerCanScrape}
         onLaunch={(next) => {

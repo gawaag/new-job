@@ -18,21 +18,34 @@ import {
   addManualJob,
   listProfiles,
   loadOfferProfile,
+  loadOfferResume,
   loadOfferTheme,
   loadProfileResume,
   findStoredJob,
+  loadLetter,
+  loadLetterChoice,
   loadLetterEn,
   loadOfferResumeEn,
   saveLetter,
+  saveLetterChoice,
   saveLetterEn,
   saveOfferProfile,
+  saveOfferResume,
   saveOfferResumeEn,
   saveOfferTheme,
   saveProfileResume,
   type ResumeProfileMeta,
 } from "@/lib/client-store";
 import { translateCoverLetter, translateResume, type TranslateProgress } from "@/lib/translator";
-import { generateCoverLetter, letterFromDraft } from "@/lib/cover-letter-engine";
+import { generateCoverLetter, isStaleGeneratedLetter, letterFromDraft } from "@/lib/cover-letter-engine";
+import { repairResumeIdentity } from "@/lib/cv-identity";
+import {
+  generateNouhaylaLetter,
+  isNouhaylaChebaibiProfile,
+  looksLikeLetterHtml,
+  offerLooksEnglish,
+} from "@/lib/nouhayla-letters";
+import { buildSendKit } from "@/lib/skills/send-kit";
 import { COLOR_PALETTE } from "@/lib/cv-catalog";
 import { structureOffer } from "@/lib/job-structure";
 import { applyTailoredCv, normalizeResume, resumeToCvData } from "@/lib/resume";
@@ -40,8 +53,28 @@ import { downloadOriginalCv, isOriginalCvMode } from "@/lib/original-cv";
 import { tailorCv } from "@/lib/tailor";
 import type { CvSelection, Job, ResumeData } from "@/lib/types";
 
-function letterFor(resume: ResumeData, job: Job, lang: "fr" | "en") {
-  return letterFromDraft(generateCoverLetter({ resume, job, lang, tone: "corporate" }));
+function savedLetterHasText(saved: string) {
+  return saved.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").trim().length > 0;
+}
+
+function letterFor(resume: ResumeData, job: Job, lang: "fr" | "en", profileName = "", choice: "cv" | "models" = "cv") {
+  const safeResume = repairResumeIdentity(resume);
+  if (choice === "models" && isNouhaylaChebaibiProfile(safeResume, profileName)) {
+    // lang "en" is the existing translate-button path and must stay unchanged.
+    if (lang === "en") return generateNouhaylaLetter(job, { lang: "en" }).html;
+    return generateNouhaylaLetter(job, { lang: "fr", offerDefault: true }).html;
+  }
+  return letterFromDraft(generateCoverLetter({ resume: safeResume, job, lang, tone: "corporate" }));
+}
+
+function usableOfferLetter(saved: string, resume: ResumeData) {
+  if (!savedLetterHasText(saved)) return "";
+  if (isStaleGeneratedLetter(saved, resume)) return "";
+  return saved;
+}
+
+function defaultEnglishLetter(resume: ResumeData, job: Job, profileName = "") {
+  return isNouhaylaChebaibiProfile(resume, profileName) && offerLooksEnglish(job);
 }
 
 export function OfferClient() {
@@ -67,16 +100,20 @@ export function OfferClient() {
   const [profileId, setProfileId] = useState("");
   const [pane, setPane] = useState<"dossier" | "ats" | "envoi" | "entretien">("dossier");
   const [originalMode, setOriginalMode] = useState(false);
+  const [englishLetter, setEnglishLetter] = useState(false);
 
   useEffect(() => {
     const items = listProfiles();
     const chosen = loadOfferProfile(id) || activeProfileId();
-    const stored = loadProfileResume(chosen);
+    const offerStored = loadOfferResume(id);
+    const stored = repairResumeIdentity(offerStored || loadProfileResume(chosen));
     const offerTheme = loadOfferTheme(id);
     setProfiles(items);
     setProfileId(chosen);
     setOriginalMode(isOriginalCvMode(chosen));
     setResume(offerTheme ? { ...stored, theme: { ...stored.theme, ...offerTheme } } : stored);
+    if (chosen && !offerStored) saveProfileResume(chosen, stored);
+    if (id) saveOfferResume(id, stored);
     setResumeEn(loadOfferResumeEn(id));
     const storedLetterEn = loadLetterEn(id);
     if (storedLetterEn) setLetterEn(storedLetterEn);
@@ -86,38 +123,61 @@ export function OfferClient() {
         const found = findStoredJob(id, payload.jobs || []);
         setJob(found);
         if (found && stored) {
-          const next = letterFor(stored, found, "fr");
+          const profileName = items.find((item) => item.id === chosen)?.name || "";
+          const savedChoice = loadLetterChoice(id) || "cv";
+          const saved = usableOfferLetter(loadLetter(id), stored);
+          const next = saved || letterFor(stored, found, "fr", profileName, savedChoice);
           setLetter(next);
-          if (!loadLetterEn(id)) setLetterEn(letterFor(stored, found, "en"));
+          setEnglishLetter(
+            savedChoice === "models" &&
+              defaultEnglishLetter(stored, found, profileName) &&
+              (!savedLetterHasText(saved) || /dear hiring manager|hello,/i.test(saved)),
+          );
+          if (!loadLetterEn(id)) setLetterEn(letterFor(stored, found, "en", profileName, savedChoice));
           saveLetter(id, next);
+          saveLetterChoice(id, savedChoice);
         }
       })
       .catch(() => {
         const found = findStoredJob(id);
         setJob(found);
         if (found && stored) {
-          const next = letterFor(stored, found, "fr");
+          const profileName = items.find((item) => item.id === chosen)?.name || "";
+          const savedChoice = loadLetterChoice(id) || "cv";
+          const saved = usableOfferLetter(loadLetter(id), stored);
+          const next = saved || letterFor(stored, found, "fr", profileName, savedChoice);
           setLetter(next);
-          if (!loadLetterEn(id)) setLetterEn(letterFor(stored, found, "en"));
+          setEnglishLetter(
+            savedChoice === "models" &&
+              defaultEnglishLetter(stored, found, profileName) &&
+              (!savedLetterHasText(saved) || /dear hiring manager|hello,/i.test(saved)),
+          );
+          if (!loadLetterEn(id)) setLetterEn(letterFor(stored, found, "en", profileName, savedChoice));
           saveLetter(id, next);
+          saveLetterChoice(id, savedChoice);
         }
       })
       .finally(() => setReady(true));
   }, [id]);
 
   function chooseProfile(nextId: string) {
-    const stored = loadProfileResume(nextId);
+    const stored = repairResumeIdentity(loadProfileResume(nextId));
     setProfileId(nextId);
     saveOfferProfile(id, nextId);
+    saveProfileResume(nextId, stored);
     setOriginalMode(isOriginalCvMode(nextId));
     setResume(stored);
+    saveOfferResume(id, stored);
     setResumeEn(null);
     if (job) {
-      const next = letterFor(stored, job, "fr");
+      const profileName = profiles.find((item) => item.id === nextId)?.name || "";
+      const savedChoice = loadLetterChoice(id) || "cv";
+      const next = letterFor(stored, job, "fr", profileName, savedChoice);
       setLetter(next);
-      setLetterEn(letterFor(stored, job, "en"));
+      setLetterEn(letterFor(stored, job, "en", profileName, savedChoice));
       saveLetter(id, next);
       setEnglish(false);
+      setEnglishLetter(defaultEnglishLetter(stored, job, profileName));
     }
   }
 
@@ -136,6 +196,7 @@ export function OfferClient() {
       return;
     }
     setResume(next);
+    saveOfferResume(id, next);
     saveOfferTheme(id, next.theme);
   }
 
@@ -143,11 +204,16 @@ export function OfferClient() {
     if (!job || !resume) return;
     if (target === "fr") {
       setEnglish(false);
+      setEnglishLetter(
+        defaultEnglishLetter(resume, job, profiles.find((item) => item.id === profileId)?.name || "") &&
+          /dear hiring manager|hello,/i.test(letter),
+      );
       setTranslateProgress({ status: "Version française affichée.", progress: 100 });
       return;
     }
     if (resumeEn) {
       setEnglish(true);
+      setEnglishLetter(false);
       setTranslateProgress({ status: "Version anglaise affichée.", progress: 100 });
       return;
     }
@@ -159,13 +225,20 @@ export function OfferClient() {
       saveOfferResumeEn(id, translated);
       let nextLetter = "";
       try {
-        nextLetter = letterFor(translated, job, "en");
+        nextLetter = letterFor(
+          translated,
+          job,
+          "en",
+          profiles.find((item) => item.id === profileId)?.name || "",
+          loadLetterChoice(id) || "cv",
+        );
       } catch {
         nextLetter = await translateCoverLetter(letter, "en", setTranslateProgress);
       }
       setLetterEn(nextLetter);
       saveLetterEn(id, nextLetter);
       setEnglish(true);
+      setEnglishLetter(false);
     } catch (error) {
       setTranslateProgress({ status: (error as Error).message, progress: 0 });
     }
@@ -270,7 +343,16 @@ export function OfferClient() {
               onClick={() => {
                 if (!shownResume) return;
                 import("@/lib/client-pdf").then(({ exportLetterPdf }) =>
-                  exportLetterPdf(shownLetter, shownResume.identite.nom, shownResume),
+                  exportLetterPdf(shownLetter, shownResume.identite.nom, shownResume, {
+                    html: looksLikeLetterHtml(shownLetter),
+                    nouhaylaHeader:
+                      (loadLetterChoice(id) || "cv") === "models" &&
+                      isNouhaylaChebaibiProfile(
+                        shownResume,
+                        profiles.find((item) => item.id === profileId)?.name || "",
+                      ),
+                    nouhaylaHeaderLang: englishLetter ? "en" : "fr",
+                  }),
                 );
               }}
             >
@@ -381,11 +463,11 @@ export function OfferClient() {
       ) : (
         <>
           <article className="card">
-            <h2>Choisir le CV et le thème du CV</h2>
+            <h2>Choisir le CV et la lettre</h2>
             <p className="muted">
               {originalMode
                 ? "Ce CV est utilisé tel quel. Le fichier d'origine est conservé, sans modèle reconstruit."
-                : "Les missions sont seulement réordonnées. Rien n'a été ajouté. Le thème change le style du CV, pas les couleurs du site."}
+                : "Choisissez le CV, puis modifiez-le sur la feuille à tout moment. Les missions sont seulement réordonnées. Rien n'a été ajouté. Le thème change le style du CV, pas les couleurs du site."}
             </p>
             <label>
               CV à utiliser
@@ -456,6 +538,7 @@ export function OfferClient() {
           ) : shownResume ? (
             <article className="card">
               <h2>Aperçu du CV adapté</h2>
+              <p className="muted">Cliquez sur le texte du CV pour le modifier. Les changements restent sur cette offre.</p>
               <A4Studio
                 resume={shownResume}
                 selected={selected}
@@ -501,20 +584,39 @@ export function OfferClient() {
                 resume={english && resumeEn ? resumeEn : resume}
                 job={job}
                 lang={english && resumeEn ? "en" : "fr"}
-                onChange={(next) => {
+                translateView={Boolean(english && resumeEn)}
+                profileName={profiles.find((item) => item.id === profileId)?.name || ""}
+                initialLetter={shownLetter}
+                onChange={(next, meta) => {
+                  if (meta?.letterChoice) saveLetterChoice(id, meta.letterChoice);
                   if (english && resumeEn) {
                     setLetterEn(next);
                     saveLetterEn(id, next);
+                    setEnglishLetter(Boolean(meta?.englishModel));
                   } else {
                     setLetter(next);
                     saveLetter(id, next);
+                    setEnglishLetter(Boolean(meta?.englishModel));
                   }
                 }}
               />
             </>
           ) : null}
+          <HelloWorkMessage resume={resume} job={job} />
         </>
       )}
     </section>
+  );
+}
+
+function HelloWorkMessage({ resume, job }: { resume: ResumeData; job: Job }) {
+  const kit = buildSendKit(resume, job);
+  return (
+    <article className="card stack">
+      <h2>Message HelloWork</h2>
+      <p className="muted">Copiez ce message, puis envoyez-le vous-même sur HelloWork. Rien n&apos;est envoyé automatiquement.</p>
+      <textarea rows={8} readOnly value={kit.hellowork} />
+      <CopyButton text={kit.hellowork} label="Copier le message HelloWork" />
+    </article>
   );
 }

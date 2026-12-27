@@ -62,7 +62,7 @@ Pour chaque personne, le site permet de :
 - Pages **Créer un compte** (`/inscription`) et **Me connecter** (`/connexion`).
 - E-mail + mot de passe (6 caractères minimum) ; le nom est demandé à l'inscription.
 - Comptes **locaux au navigateur**. Mot de passe haché côté navigateur (SHA-256), pas une sécurité serveur.
-- Comptes de démonstration : `amine@exemple.local` et `autre@exemple.local`, mot de passe `demo-demo`.
+- Comptes de démonstration, uniquement en local (`localhost`) : `test.local@example.com`, `amine@exemple.local` et `autre@exemple.local`, mot de passe `demo-demo`. Ils ne fonctionnent pas sur le site Netlify.
 
 ### 2.2 Déposer un CV
 
@@ -119,7 +119,7 @@ Les blocs vides ne s'affichent pas. Les barres de compétences n'apparaissent qu
 
 Sur **Offres** et **Recherche**, en local, le bouton **Lancer la recherche** lit de nouvelles offres publiques, site par site. Sur le site hébergé, il filtre seulement la liste publiée (`jobs.json`) et les offres collées à la main. Le navigateur n’appelle pas les sites d’emploi.
 
-Des recherches prêtes (métier, ville, contrat, combinaisons) remplissent les champs et affichent les résultats. Les filtres de date **Aujourd’hui**, **Hier**, **Cette semaine**, **Ce mois** utilisent uniquement la date déjà stockée sur l’offre. Une offre sans date reste visible dans **Toutes**.
+Des recherches prêtes (métier, ville, contrat, combinaisons) remplissent les champs et affichent les résultats. Les filtres de date **Aujourd’hui**, **Hier**, **Cette semaine**, **Ce mois** utilisent uniquement la date déjà stockée sur l’offre. Une offre sans date reste visible dans **Toutes**. L’ordre **Plus récente** (par défaut) ou **Plus ancienne** suit la date de publication, sinon la date de lecture. Une offre sans date reste en bas. Le choix d’ordre est gardé dans ce navigateur.
 
 Kanban en 5 colonnes :
 
@@ -140,12 +140,11 @@ Les offres publiées viennent toujours de `jobs.json`. On peut retirer une offre
 - Résumé de l'annonce, missions, outils, texte original.
 - Choix du CV, du modèle et de la couleur pour cette offre.
 - Studio A4 du CV adapté (missions réordonnées, rien d'ajouté).
-- Lettre paragraphe par paragraphe :
-  - **Autre formulation**
-  - **Retenir ce style**
-  - **Ne plus proposer**
-  - choix du ton : Sobre / Corporate, Direct / Opérationnel, Dynamique / Moderne, Junior / Reconversion
-- **Traduire le CV et la lettre en anglais** : modèle local dans le navigateur, barre de progression, texte ensuite modifiable. Le premier téléchargement du modèle peut prendre du temps ; ensuite il reste en cache.
+- Lettre :
+  - pour les autres profils : lettre construite uniquement à partir du CV, paragraphe par paragraphe, avec **Autre formulation** et le choix du ton ;
+  - pour le profil **Nouhayla Chebaibi** : choix automatique d’un modèle parmi 70 lettres françaises, d’après le titre du poste. Si l’offre est en anglais, un modèle parmi 50 lettres anglaises est proposé. L’utilisateur peut changer de modèle, puis modifier le texte (gras, italique, souligné, listes, alignement, annuler / rétablir). Seuls le poste, l’entreprise, la ville et le secteur de l’offre sont remplis. Si la ville ou le secteur manque, la phrase est nettoyée. Le PDF reprend l’en-tête de Nouhayla Chebaibi, en anglais lorsque la lettre anglaise est utilisée.
+- **Traduire le CV et la lettre en anglais** : modèle local dans le navigateur, barre de progression, texte ensuite modifiable. Ce bouton reste distinct des modèles de lettres anglaises. Le premier téléchargement du modèle peut prendre du temps ; ensuite il reste en cache.
+- Sur la page de l’offre, le CV et la lettre se choisissent et se modifient à tout moment.
 - Onglets **Score ATS**, **Textes d'envoi**, **Entretien**.
 - **Télécharger le CV** et **Télécharger la lettre** (impression du navigateur → PDF).
 
@@ -153,7 +152,7 @@ Les offres publiées viennent toujours de `jobs.json`. On peut retirer une offre
 
 - **Score / 100**, mots de l'offre présents (vert) ou absents (orange), part des missions qui commencent par un verbe d'action, contrôle « tient sur 1 page ».
 - Un mot absent n'est ajouté aux compétences **que si vous confirmez l'avoir vraiment**.
-- **Textes d'envoi** à copier : e-mail court, message LinkedIn, relance J+7. Rien n'est envoyé tout seul.
+- **Textes d'envoi** à copier : e-mail court, message LinkedIn, relance J+7, message HelloWork. Rien n'est envoyé tout seul.
 - **Entretien** : 8 à 10 questions probables, plans STAR remplis avec l'expérience réelle du CV (si un résultat n'est pas dans le CV, il est indiqué comme non renseigné), présentation en 30 secondes.
 
 ### 2.11 Formation (`/formation`)
@@ -334,7 +333,7 @@ npm run build
 
 Puis recopier l'export vers `out/` si besoin. Un `npm run build` standard (sans serveur de dev) écrit directement `out/`.
 
-Comptes démo : `amine@exemple.local` / `demo-demo`.
+Comptes démo locaux uniquement : `test.local@example.com` / `demo-demo`.
 
 | Commande | Rôle |
 | :--- | :--- |

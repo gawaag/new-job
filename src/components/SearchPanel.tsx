@@ -2,7 +2,7 @@
 
 import { FormEvent } from "react";
 import { useSitePrefs } from "@/components/SitePrefs";
-import { DATE_FILTERS, SEARCH_PRESETS, type DateFilter } from "@/lib/job-search";
+import { DATE_FILTERS, SEARCH_PRESETS, type DateFilter, type OfferSort } from "@/lib/job-search";
 import type { SiteCopyKey } from "@/lib/site-i18n";
 import type { SearchCriteria } from "@/lib/types";
 
@@ -24,12 +24,14 @@ const DATE_KEYS: Record<DateFilter, SiteCopyKey> = {
 type SearchPanelProps = {
   criteria: SearchCriteria;
   dateFilter: DateFilter;
+  offerSort: OfferSort;
   launched: boolean;
   resultCount: number;
   totalCount: number;
   missingDateCount: number;
   onCriteriaChange: (next: SearchCriteria) => void;
   onDateFilterChange: (next: DateFilter) => void;
+  onOfferSortChange: (next: OfferSort) => void;
   onLaunch: (next: SearchCriteria) => void;
   onReset: () => void;
   canLaunchLive: boolean;
@@ -38,12 +40,14 @@ type SearchPanelProps = {
 export function SearchPanel({
   criteria,
   dateFilter,
+  offerSort,
   launched,
   resultCount,
   totalCount,
   missingDateCount,
   onCriteriaChange,
   onDateFilterChange,
+  onOfferSortChange,
   onLaunch,
   onReset,
   canLaunchLive,
@@ -135,6 +139,26 @@ export function SearchPanel({
           {dateFilter !== "all" && missingDateCount > 0 ? (
             <p className="muted">{t("jobsNoDate")}</p>
           ) : null}
+        </div>
+        <div className="stack">
+          <p className="preset-group">{t("searchSort")}</p>
+          <p className="muted">{t("searchSortLead")}</p>
+          <div className="filter-row" role="group" aria-label={t("searchSortAria")}>
+            <button
+              className={`filter-chip ${offerSort === "newest" ? "active" : ""}`}
+              type="button"
+              onClick={() => onOfferSortChange("newest")}
+            >
+              {t("searchSortNewest")}
+            </button>
+            <button
+              className={`filter-chip ${offerSort === "oldest" ? "active" : ""}`}
+              type="button"
+              onClick={() => onOfferSortChange("oldest")}
+            >
+              {t("searchSortOldest")}
+            </button>
+          </div>
         </div>
         <div className="toolbar search-actions">
           <button className="btn search-launch" type="submit">

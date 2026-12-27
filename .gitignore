@@ -21,6 +21,9 @@
 /.next-pdf-route/
 /.next-translate-build/
 /.next-cv-parse/
+/.next-en-letters/
+/.next-letters-import/
+/.next-nouhayla-build/
 /out/
 
 # production

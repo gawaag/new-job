@@ -1,4 +1,5 @@
 import { resolveTemplateId } from "./cv-catalog";
+import { repairResumeIdentity } from "./cv-identity";
 import { normalizeCv } from "./cv-schema";
 import type {
   CvData,
@@ -329,7 +330,7 @@ export function normalizeResume(input: unknown): ResumeData {
   }
   const identite = (raw.identite || {}) as Record<string, unknown>;
   const contact = (raw.contact || {}) as Record<string, unknown>;
-  return {
+  return repairResumeIdentity({
     identite: {
       prenom: str(identite.prenom),
       nom: str(identite.nom),
@@ -421,7 +422,7 @@ export function normalizeResume(input: unknown): ResumeData {
       : [],
     theme: normalizeTheme(raw.theme as ResumeTheme),
     raw_text: str(raw.raw_text),
-  };
+  });
 }
 
 export function cvDataToResume(cvInput: Partial<CvData> | CvData): ResumeData {

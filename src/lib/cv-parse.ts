@@ -1,3 +1,4 @@
+import { looksLikePersonName, looksLikeSkillOrCertName, prettyPersonName, resolvePersonName } from "./cv-identity";
 import { normalizeCv } from "./cv-schema";
 import {
   columnsFromItems,
@@ -414,26 +415,37 @@ function parseDateRange(text: string) {
   return { start: clean(parts[0] || ""), end: clean(parts.slice(1).join(" - ")) };
 }
 
-function extractName(lines: string[], email: string) {
+function extractName(lines: string[], email: string, rawText = "") {
   const amine = lines.findIndex((line) => normalize(line) === "amine");
   if (amine >= 0 && lines.slice(amine + 1, amine + 5).some((line) => /^chebaibi/.test(normalize(line)))) {
     return "Amine Chebaibi";
   }
-  const caps = lines.filter((line) => /^[A-ZÀÂÄÉÈÊËÏÎÔÙÛÜÇ]{2,}(?:\s+[A-ZÀÂÄÉÈÊËÏÎÔÙÛÜÇ]{2,}){0,3}$/.test(line));
+  const blocked = lines.filter((line) => looksLikeSkillOrCertName(line));
+  const resolved = resolvePersonName({
+    current: "",
+    email,
+    rawText: rawText || lines.join("\n"),
+    blocked,
+  });
+  if (resolved) return resolved;
+  const caps = lines.filter(
+    (line) =>
+      /^[A-ZÀÂÄÉÈÊËÏÎÔÙÛÜÇ]{2,}(?:\s+[A-ZÀÂÄÉÈÊËÏÎÔÙÛÜÇ]{2,}){0,3}$/.test(line) &&
+      !looksLikeSkillOrCertName(line, blocked),
+  );
   if (caps.length >= 2 && caps[0].length < 20 && caps[1].length < 20) {
     const joined = `${caps[0]} ${caps[1]}`;
-    if (!/PROFIL|COMPETENCE|EXPERIENCE|EDUCATION|LANGUE|ATOUT|CENTRE/.test(normalize(joined).toUpperCase())) {
-      return `${caps[0][0]}${caps[0].slice(1).toLowerCase()} ${caps[1][0]}${caps[1].slice(1).toLowerCase()}`;
+    if (
+      !/PROFIL|COMPETENCE|EXPERIENCE|EDUCATION|LANGUE|ATOUT|CENTRE/.test(normalize(joined).toUpperCase()) &&
+      looksLikePersonName(joined, blocked)
+    ) {
+      return prettyPersonName(joined);
     }
   }
-  const titled = lines.find((line) => /^[A-ZÀ-Ÿ][a-zà-ÿ]+ [A-ZÀ-Ÿ][a-zà-ÿ]+$/.test(line));
-  if (titled) return titled;
-  if (email) {
-    return email
-      .split("@")[0]
-      .replace(/[._]/g, " ")
-      .replace(/\b\w/g, (char) => char.toUpperCase());
-  }
+  const titled = lines.find(
+    (line) => /^[A-ZÀ-Ÿ][a-zà-ÿ]+ [A-ZÀ-Ÿ][a-zà-ÿ]+$/.test(line) && looksLikePersonName(line, blocked),
+  );
+  if (titled) return prettyPersonName(titled);
   return "";
 }
 
@@ -987,7 +999,7 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string, photo: strin
   education = pickBetterEducation(education, harvestEducation(lines));
 
   return normalizeCv({
-    name: extractName(lines, email),
+    name: extractName(lines, email, rawText),
     professional_title: extractTitle(lines),
     email,
     phone,

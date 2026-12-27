@@ -1,11 +1,9 @@
+import { looksLikePersonName, resolvePersonName, splitPersonName } from "./cv-identity";
 import { defaultLayout, normalizeLayout } from "./cv-layout";
 import type { CvData, StructuredCv } from "./types";
 
 function splitName(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return { prenom: "", nom: "" };
-  if (parts.length === 1) return { prenom: parts[0], nom: "" };
-  return { prenom: parts[0], nom: parts.slice(1).join(" ") };
+  return splitPersonName(name);
 }
 
 export function emptyCv(): CvData {
@@ -35,10 +33,18 @@ export function emptyCv(): CvData {
 export function normalizeCv(input: Partial<CvData> | null | undefined): CvData {
   const base = emptyCv();
   const raw = input || {};
-  const name = String(raw.name || `${raw.prenom || ""} ${raw.nom || ""}`).trim();
+  const blocked = [...(Array.isArray(raw.skills) ? raw.skills.map(String) : []), ...(Array.isArray(raw.certifications) ? raw.certifications.map(String) : [])];
+  const incomingName = String(raw.name || `${raw.prenom || ""} ${raw.nom || ""}`).trim();
+  const resolvedName = resolvePersonName({
+    current: incomingName,
+    email: String(raw.email || ""),
+    rawText: String(raw.raw_text || ""),
+    blocked,
+  });
+  const name = resolvedName || (looksLikePersonName(incomingName, blocked) ? incomingName : "");
   const split = splitName(name);
-  const prenom = String(raw.prenom || split.prenom);
-  const nom = String(raw.nom || split.nom);
+  const prenom = split.prenom || String(raw.prenom || "");
+  const nom = split.nom || String(raw.nom || "");
   return {
     ...base,
     ...raw,

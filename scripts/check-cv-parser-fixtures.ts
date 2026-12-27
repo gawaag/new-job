@@ -29,6 +29,8 @@ const checks: FixtureCheck[] = [
     ],
     run: async (filePath) => {
       const { parsed, photo } = await parseFixture(filePath);
+      assert.match(parsed.name, /nouhayla\s+chebaibi/i, "name should be the person, never a skill or certification");
+      assert.doesNotMatch(parsed.name, /excel|expert|chebaibi1/i, "skill lines and email digits must not become the name");
       assert.match(parsed.professional_title, /contr[oô]leuse?\s+de gestion/i, "title should map to contrôle de gestion");
       assert.ok(parsed.summary.length > 60, "summary should be captured from profile/accroche");
       assert.ok(parsed.experience.length >= 3, "expected at least 3 experience entries");

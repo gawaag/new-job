@@ -62,5 +62,16 @@ export function buildSendKit(resume: ResumeData, job: Job) {
     name,
   ].join("\n");
 
-  return { email, linkedin, followup };
+  const hellowork = [
+    "Bonjour,",
+    "",
+    `Je vous adresse ma candidature au poste de ${title} chez ${company}.`,
+    "Vous trouverez mon CV et ma lettre de motivation en pièces jointes.",
+    "Je reste disponible pour un entretien.",
+    "",
+    "Cordialement,",
+    name,
+  ].join("\n");
+
+  return { email, linkedin, followup, hellowork };
 }

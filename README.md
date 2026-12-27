@@ -24,7 +24,7 @@ Limites honnêtes de la version purement statique (sans backend) :
 
 - les CV sont stockés dans **ce navigateur** (`localStorage`), pas sur un serveur partagé ;
 - les comptes restent dans ce navigateur ;
-- comptes d'exemple : `amine@exemple.local` / `demo-demo` et `autre@exemple.local` / `demo-demo` ;
+- comptes d'exemple, uniquement en local : `test.local@example.com` / `demo-demo` ;
 - les nouvelles offres n'apparaissent que lorsque le PC a scrapé **et** publié `public/jobs.json`, puis que le site a été redéployé (ou que le fichier a été mis en ligne) ;
 - le PDF s'obtient via la fenêtre d'impression du navigateur (« Enregistrer au format PDF ») ;
 - la traduction anglaise du texte libre est automatique et simple : il faut la relire.

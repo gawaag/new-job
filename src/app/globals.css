@@ -493,6 +493,22 @@ details.card summary { cursor: pointer; font-weight: 700; }
   border-radius: 20px;
   padding: 16px;
 }
+.letter-word { display: grid; gap: 10px; }
+.letter-word-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.letter-word-toolbar .btn { padding: 8px 12px; }
+.letter-word-page {
+  min-height: 420px;
+  background: #fff;
+  color: #1b2430;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 32px;
+  line-height: 1.5;
+  outline: none;
+}
+.letter-word-page:focus { box-shadow: 0 0 0 2px var(--ink); }
+.letter-word-page p { margin: 0 0 10px; }
+.letter-word-page ul, .letter-word-page ol { margin: 0 0 10px 1.3em; padding: 0; }
 table { width: 100%; border-collapse: collapse; background: var(--paper); }
 th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .footer { padding: 40px 0 48px; color: var(--muted); font-size: 0.95rem; }

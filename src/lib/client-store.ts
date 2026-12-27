@@ -1,5 +1,5 @@
 import { currentUserId } from "./client-auth";
-import { demoAmineResume } from "./demo-resume";
+import { demoAmineResume, demoLocalTestResume } from "./demo-resume";
 import { copyOriginalCvFile, copyOriginalCvMeta, deleteOriginalCv } from "./original-cv";
 import { emptyResume, normalizeResume } from "./resume";
 import { queueSupportSnapshotSync } from "./support-sync";
@@ -77,8 +77,14 @@ function ensureProfiles(): ProfileIndex {
     const legacy = window.localStorage.getItem(scoped("resume"));
     if (legacy) resume = normalizeResume(JSON.parse(legacy));
     else if (userId === "demo_amine") resume = demoAmineResume();
+    else if (userId === "demo_test_local") resume = demoLocalTestResume();
   } catch {
-    resume = userId === "demo_amine" ? demoAmineResume() : emptyResume();
+    resume =
+      userId === "demo_amine"
+        ? demoAmineResume()
+        : userId === "demo_test_local"
+          ? demoLocalTestResume()
+          : emptyResume();
   }
   const index = { activeId: id, items: [{ id, name: "CV principal" }] };
   writeIndex(index);
@@ -357,6 +363,28 @@ export function saveOfferProfile(jobId: string, profileId: string) {
   window.localStorage.setItem(key, JSON.stringify(all));
 }
 
+export type LetterChoice = "cv" | "models";
+
+export function loadLetterChoice(jobId: string): LetterChoice | "" {
+  if (typeof window === "undefined") return "";
+  const key = scoped("letterChoices");
+  if (!key) return "";
+  try {
+    const all = JSON.parse(window.localStorage.getItem(key) || "{}") as Record<string, LetterChoice>;
+    return all[jobId] === "models" || all[jobId] === "cv" ? all[jobId] : "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveLetterChoice(jobId: string, choice: LetterChoice) {
+  const key = scoped("letterChoices");
+  if (!key) return;
+  const all = JSON.parse(window.localStorage.getItem(key) || "{}") as Record<string, LetterChoice>;
+  all[jobId] = choice;
+  window.localStorage.setItem(key, JSON.stringify(all));
+}
+
 export function saveLetter(jobId: string, letter: string) {
   const key = scoped("letters");
   if (!key) return;
@@ -384,6 +412,26 @@ export function saveLetterEn(jobId: string, letter: string) {
   if (!key) return;
   const all = JSON.parse(window.localStorage.getItem(key) || "{}") as Record<string, string>;
   all[jobId] = letter;
+  window.localStorage.setItem(key, JSON.stringify(all));
+}
+
+export function loadOfferResume(jobId: string): ResumeData | null {
+  if (typeof window === "undefined") return null;
+  const key = scoped("offerResumes");
+  if (!key) return null;
+  try {
+    const all = JSON.parse(window.localStorage.getItem(key) || "{}") as Record<string, ResumeData>;
+    return all[jobId] ? normalizeResume(all[jobId]) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveOfferResume(jobId: string, resume: ResumeData) {
+  const key = scoped("offerResumes");
+  if (!key) return;
+  const all = JSON.parse(window.localStorage.getItem(key) || "{}") as Record<string, ResumeData>;
+  all[jobId] = normalizeResume(resume);
   window.localStorage.setItem(key, JSON.stringify(all));
 }
 

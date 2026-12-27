@@ -18,11 +18,14 @@ import {
 } from "@/lib/title-words-filter";
 import { useLiveSearch } from "@/lib/use-live-search";
 import {
+  compareJobsByDate,
   emptySearch,
   jobMatchesDate,
   jobMatchesSearch,
+  normalizeOfferSort,
   parsePostedAt,
   type DateFilter,
+  type OfferSort,
 } from "@/lib/job-search";
 import { structureOffer } from "@/lib/job-structure";
 import type { Job, SearchCriteria } from "@/lib/types";
@@ -30,6 +33,7 @@ import type { Job, SearchCriteria } from "@/lib/types";
 type FeedJob = Job & { id: number };
 
 const DATE_KEY = "offrescv.dateFilter";
+const SORT_KEY = "offrescv.offerSort";
 const LAUNCH_KEY = "offrescv.searchLaunched";
 
 function loadDateFilter(): DateFilter {
@@ -37,6 +41,11 @@ function loadDateFilter(): DateFilter {
   const value = window.localStorage.getItem(DATE_KEY);
   if (value === "today" || value === "yesterday" || value === "week" || value === "month") return value;
   return "all";
+}
+
+function loadOfferSort(): OfferSort {
+  if (typeof window === "undefined") return "newest";
+  return normalizeOfferSort(window.localStorage.getItem(SORT_KEY));
 }
 
 export function BotsSearchClient() {
@@ -47,6 +56,7 @@ export function BotsSearchClient() {
   const [criteria, setCriteria] = useState<SearchCriteria>(emptySearch());
   const [launched, setLaunched] = useState(false);
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
+  const [offerSort, setOfferSort] = useState<OfferSort>("newest");
   const [ownerMessage, setOwnerMessage] = useState("");
   const [userId, setUserId] = useState("");
   const [ownerCanScrape, setOwnerCanScrape] = useState(false);
@@ -79,6 +89,7 @@ export function BotsSearchClient() {
     syncAccount();
     setCriteria(loadSearch());
     setDateFilter(loadDateFilter());
+    setOfferSort(loadOfferSort());
     setLaunched(window.localStorage.getItem(LAUNCH_KEY) === "1");
     reloadJobs();
     window.addEventListener("offrescv-auth", syncAccount);
@@ -106,9 +117,12 @@ export function BotsSearchClient() {
   }, [searchedJobs, excludeTitleWords, titleWords]);
 
   const visibleJobs = useMemo(() => {
-    if (!excludeTitleWords) return searchedJobs;
-    return searchedJobs.filter((job) => !titleHasExcludedWord(job.title, titleWords));
-  }, [searchedJobs, excludeTitleWords, titleWords]);
+    const base = excludeTitleWords
+      ? searchedJobs.filter((job) => !titleHasExcludedWord(job.title, titleWords))
+      : searchedJobs;
+    const now = new Date();
+    return [...base].sort((a, b) => compareJobsByDate(a, b, offerSort, now));
+  }, [searchedJobs, excludeTitleWords, titleWords, offerSort]);
 
   const missingDateCount = useMemo(() => jobs.filter((job) => !parsePostedAt(job.posted_at)).length, [jobs]);
 
@@ -144,12 +158,17 @@ export function BotsSearchClient() {
       <SearchPanel
         criteria={criteria}
         dateFilter={dateFilter}
+        offerSort={offerSort}
         launched={launched}
         resultCount={visibleJobs.length}
         totalCount={jobs.length}
         missingDateCount={missingDateCount}
         onCriteriaChange={setCriteria}
         onDateFilterChange={changeDate}
+        onOfferSortChange={(next) => {
+          setOfferSort(next);
+          window.localStorage.setItem(SORT_KEY, next);
+        }}
         onLaunch={launch}
         onReset={reset}
         canLaunchLive={ownerCanScrape}

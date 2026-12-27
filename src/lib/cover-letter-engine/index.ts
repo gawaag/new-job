@@ -5,6 +5,7 @@ export { LETTER_BANK, bankCounts, isBannedLetterPhrase } from "./letter-bank";
 export {
   assembleLetter,
   generateCoverLetter,
+  isStaleGeneratedLetter,
   letterFromDraft,
   letterTargetsOffer,
   regenerateLetterBlock,

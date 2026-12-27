@@ -25,6 +25,12 @@ export function SendKit({ resume, job }: { resume: ResumeData; job: Job }) {
         <textarea rows={8} readOnly value={kit.followup} />
       </label>
       <CopyButton text={kit.followup} label="Copier la relance" />
+      <label>
+        Message HelloWork
+        <textarea rows={8} readOnly value={kit.hellowork} />
+      </label>
+      <p className="muted">Copiez ce message, puis envoyez-le vous-même sur HelloWork.</p>
+      <CopyButton text={kit.hellowork} label="Copier le message HelloWork" />
     </article>
   );
 }
