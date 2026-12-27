@@ -20,14 +20,61 @@ Le site public est un export statique. Il n'a pas besoin du PC du propriétaire 
 - passer le CV et la lettre en anglais ;
 - exporter le PDF par l'impression du navigateur.
 
-Limites honnêtes de cette solution gratuite, sans API à configurer :
+Limites honnêtes de la version purement statique (sans backend) :
 
 - les CV sont stockés dans **ce navigateur** (`localStorage`), pas sur un serveur partagé ;
-- les comptes restent dans ce navigateur : chaque compte ne voit que ses CV et ses offres ;
-- compte d'exemple : `amine@exemple.local` / `demo-demo` ;
+- les comptes restent dans ce navigateur ;
+- comptes d'exemple : `amine@exemple.local` / `demo-demo` et `autre@exemple.local` / `demo-demo` ;
 - les nouvelles offres n'apparaissent que lorsque le PC a scrapé **et** publié `public/jobs.json`, puis que le site a été redéployé (ou que le fichier a été mis en ligne) ;
 - le PDF s'obtient via la fenêtre d'impression du navigateur (« Enregistrer au format PDF ») ;
 - la traduction anglaise du texte libre est automatique et simple : il faut la relire.
+
+## Comptes multi-appareils + support admin (gratuit, recommandé)
+
+Pour avoir des comptes partagés entre appareils **et** un panneau support propriétaire, il faut un backend d'auth + base partagée.  
+La solution la plus simple et gratuite ici : **Supabase Free**.
+
+### 1) Variables d'environnement (Netlify + local)
+
+Ajoutez dans `app/.env.local` (et dans les variables Netlify) :
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
+```
+
+### 2) SQL à appliquer
+
+Dans Supabase SQL Editor, exécutez :
+
+`supabase/support-mode.sql`
+
+Ce script crée :
+- `profiles` (compte applicatif avec rôle `user/admin`) ;
+- `support_snapshots` (aperçu des données utilisateur pour le support) ;
+- les règles RLS (un utilisateur lit/écrit ses lignes ; un admin lit tout).
+
+### 3) Définir le propriétaire en admin
+
+Une fois le compte propriétaire créé via `/inscription`, lancez :
+
+```sql
+update public.profiles
+set role = 'admin', updated_at = now()
+where lower(email) = lower('votre-email@domaine.com');
+```
+
+### 4) Réglage Auth Supabase conseillé
+
+Dans Supabase Auth > Providers > Email :
+- désactivez la confirmation e-mail si vous voulez un flux immédiat "inscription -> connexion" ;
+- sinon, l'utilisateur doit confirmer son e-mail avant la première connexion.
+
+### Résultat attendu
+
+- `/connexion` et `/inscription` utilisent Supabase (mots de passe hashés/salés par Supabase, jamais en clair côté app).
+- `/admin` devient un panneau support protégé (admin seulement) qui liste les comptes et des snapshots utiles.
+- Sans variables Supabase, l'app garde automatiquement le mode local actuel (fallback).
 
 ## Démarrer le site en local
 

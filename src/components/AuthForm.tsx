@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useSitePrefs } from "@/components/SitePrefs";
-import { loginAccount, registerAccount } from "@/lib/client-auth";
+import { isHostedAuthEnabled, loginAccount, registerAccount } from "@/lib/client-auth";
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const { t } = useSitePrefs();
@@ -46,6 +46,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       <button className="btn" type="submit" disabled={pending}>
         {mode === "register" ? t("createAccount") : t("login")}
       </button>
+      <p className="muted">{isHostedAuthEnabled() ? t("authModeHosted") : t("authModeLocal")}</p>
       {error ? <p className="error">{error}</p> : null}
     </form>
   );

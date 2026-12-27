@@ -54,7 +54,7 @@ export function SearchPanel({
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    onLaunch(criteria);
+    onLaunch({ ...criteria, posted: dateFilter });
   }
 
   return (
@@ -71,7 +71,7 @@ export function SearchPanel({
                   key={preset.id}
                   className="preset-chip"
                   type="button"
-                  onClick={() => onLaunch(preset.criteria)}
+                  onClick={() => onLaunch({ ...preset.criteria, posted: dateFilter })}
                 >
                   {preset.label}
                 </button>
@@ -114,6 +114,25 @@ export function SearchPanel({
             </select>
           </label>
         </div>
+        <div className="stack">
+          <p className="preset-group">{t("searchDate")}</p>
+          <p className="muted">{t("searchDateLead")}</p>
+          <div className="filter-row" role="group" aria-label={t("searchDateAria")}>
+            {DATE_FILTERS.map((item) => (
+              <button
+                key={item.id}
+                className={`filter-chip ${dateFilter === item.id ? "active" : ""}`}
+                type="button"
+                onClick={() => onDateFilterChange(item.id)}
+              >
+                {t(DATE_KEYS[item.id])}
+              </button>
+            ))}
+          </div>
+          {dateFilter !== "all" && missingDateCount > 0 ? (
+            <p className="muted">{t("jobsNoDate")}</p>
+          ) : null}
+        </div>
         <div className="toolbar search-actions">
           <button className="btn search-launch" type="submit">
             {t("searchLaunch")}
@@ -122,32 +141,13 @@ export function SearchPanel({
             {t("searchShowAll")}
           </button>
         </div>
-      </form>
-
-      <article className="card stack">
-        <h2>{t("searchDate")}</h2>
-        <div className="filter-row" role="group" aria-label={t("searchDateAria")}>
-          {DATE_FILTERS.map((item) => (
-            <button
-              key={item.id}
-              className={`filter-chip ${dateFilter === item.id ? "active" : ""}`}
-              type="button"
-              onClick={() => onDateFilterChange(item.id)}
-            >
-              {t(DATE_KEYS[item.id])}
-            </button>
-          ))}
-        </div>
-        {dateFilter !== "all" && missingDateCount > 0 ? (
-          <p className="muted">{t("jobsNoDate")}</p>
-        ) : null}
         <p className="muted">
           {launched
             ? `${resultCount} ${t("navJobs").toLowerCase()}`
             : `${resultCount} ${t("navJobs").toLowerCase()}`}
           {totalCount ? ` / ${totalCount}` : ""}.
         </p>
-      </article>
+      </form>
     </div>
   );
 }

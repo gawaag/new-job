@@ -1,12 +1,18 @@
+import { getSupabaseBrowserClient, hasHostedAuthConfig } from "@/lib/supabase-browser";
+import { queueSupportSnapshotSync } from "@/lib/support-sync";
+
 export type LocalAccount = {
   id: string;
   email: string;
   name: string;
+  role?: "user" | "admin";
   passwordHash: string;
 };
 
 const ACCOUNTS_KEY = "offrescv.accounts";
 const SESSION_KEY = "offrescv.session";
+const ACCOUNT_CACHE_KEY = "offrescv.account.cache";
+const PROFILE_TABLE = "profiles";
 
 /** First hosted account. Only a PBKDF2 hash is stored; the password is never shipped. */
 const OWNER_ACCOUNT: LocalAccount = {
@@ -28,6 +34,26 @@ function readAccounts(): LocalAccount[] {
 
 function writeAccounts(accounts: LocalAccount[]) {
   window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+}
+
+function readCachedAccount() {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(ACCOUNT_CACHE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as Omit<LocalAccount, "passwordHash">;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedAccount(account: Omit<LocalAccount, "passwordHash"> | null) {
+  if (typeof window === "undefined") return;
+  if (!account) {
+    window.localStorage.removeItem(ACCOUNT_CACHE_KEY);
+    return;
+  }
+  window.localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify(account));
 }
 
 function toHex(bytes: ArrayBuffer | Uint8Array) {
@@ -93,6 +119,10 @@ function mergeBuiltInAccounts(accounts: LocalAccount[]) {
 }
 
 export async function ensureDemoAccounts() {
+  if (hasHostedAuthConfig()) {
+    await syncHostedAccount();
+    return;
+  }
   if (typeof window === "undefined") return;
   const accounts = mergeBuiltInAccounts(readAccounts());
   const needed = [
@@ -112,6 +142,11 @@ export async function ensureDemoAccounts() {
 }
 
 export function currentAccount(): LocalAccount | null {
+  if (hasHostedAuthConfig()) {
+    const cached = readCachedAccount();
+    if (!cached) return null;
+    return { ...cached, passwordHash: "" };
+  }
   if (typeof window === "undefined") return null;
   const id = window.localStorage.getItem(SESSION_KEY);
   if (!id) return null;
@@ -123,6 +158,9 @@ export function currentUserId() {
 }
 
 export async function registerAccount(email: string, password: string, name: string) {
+  if (hasHostedAuthConfig()) {
+    return registerHostedAccount(email, password, name);
+  }
   await ensureDemoAccounts();
   const clean = email.trim().toLowerCase();
   if (!clean || password.length < 6) throw new Error("Indiquez un e-mail et un mot de passe d'au moins 6 caractères.");
@@ -136,11 +174,15 @@ export async function registerAccount(email: string, password: string, name: str
   };
   writeAccounts([...accounts, account]);
   window.localStorage.setItem(SESSION_KEY, account.id);
+  queueSupportSnapshotSync(account.id);
   window.dispatchEvent(new Event("offrescv-auth"));
   return account;
 }
 
 export async function loginAccount(email: string, password: string) {
+  if (hasHostedAuthConfig()) {
+    return loginHostedAccount(email, password);
+  }
   await ensureDemoAccounts();
   const clean = email.trim().toLowerCase();
   const accounts = mergeBuiltInAccounts(readAccounts());
@@ -150,11 +192,155 @@ export async function loginAccount(email: string, password: string) {
     throw new Error("E-mail ou mot de passe incorrect.");
   }
   window.localStorage.setItem(SESSION_KEY, account.id);
+  queueSupportSnapshotSync(account.id);
   window.dispatchEvent(new Event("offrescv-auth"));
   return account;
 }
 
 export function logoutAccount() {
+  if (hasHostedAuthConfig()) {
+    void logoutHostedAccount();
+    return;
+  }
   window.localStorage.removeItem(SESSION_KEY);
   window.dispatchEvent(new Event("offrescv-auth"));
+}
+
+export function isHostedAuthEnabled() {
+  return hasHostedAuthConfig();
+}
+
+async function syncHostedAccount() {
+  const supabase = getSupabaseBrowserClient();
+  if (!supabase) return null;
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user || !user.email) {
+    writeCachedAccount(null);
+    window.dispatchEvent(new Event("offrescv-auth"));
+    return null;
+  }
+  const account = await ensureHostedProfile(user.id, user.email, user.user_metadata?.name || user.email);
+  writeCachedAccount(account);
+  queueSupportSnapshotSync(account.id);
+  window.dispatchEvent(new Event("offrescv-auth"));
+  return { ...account, passwordHash: "" };
+}
+
+async function ensureHostedProfile(userId: string, email: string, fallbackName: string) {
+  const supabase = getSupabaseBrowserClient();
+  if (!supabase) throw new Error("Connexion hébergée indisponible.");
+  const now = new Date().toISOString();
+  const { data: existing, error: readError } = await supabase
+    .from(PROFILE_TABLE)
+    .select("id,email,name,role")
+    .eq("id", userId)
+    .maybeSingle();
+  if (readError) throw new Error(readError.message);
+  if (existing) {
+    await supabase
+      .from(PROFILE_TABLE)
+      .update({ last_login_at: now, updated_at: now })
+      .eq("id", userId);
+    return {
+      id: existing.id as string,
+      email: existing.email as string,
+      name: (existing.name as string) || fallbackName,
+      role: ((existing.role as string) || "user") as "user" | "admin",
+    };
+  }
+  const payload = {
+    id: userId,
+    email: email.toLowerCase(),
+    name: fallbackName,
+    role: "user",
+    created_at: now,
+    updated_at: now,
+    last_login_at: now,
+  };
+  const { data: inserted, error: insertError } = await supabase
+    .from(PROFILE_TABLE)
+    .upsert(payload, { onConflict: "id" })
+    .select("id,email,name,role")
+    .single();
+  if (insertError) throw new Error(insertError.message);
+  return {
+    id: inserted.id as string,
+    email: inserted.email as string,
+    name: inserted.name as string,
+    role: ((inserted.role as string) || "user") as "user" | "admin",
+  };
+}
+
+async function registerHostedAccount(email: string, password: string, name: string) {
+  const clean = email.trim().toLowerCase();
+  const cleanName = name.trim() || clean;
+  if (!clean || password.length < 6) {
+    throw new Error("Indiquez un e-mail et un mot de passe d'au moins 6 caractères.");
+  }
+  const supabase = getSupabaseBrowserClient();
+  if (!supabase) throw new Error("Connexion hébergée indisponible.");
+  const { error } = await supabase.auth.signUp({
+    email: clean,
+    password,
+    options: { data: { name: cleanName } },
+  });
+  if (error) throw new Error(error.message);
+  const login = await supabase.auth.signInWithPassword({ email: clean, password });
+  if (login.error) throw new Error(login.error.message);
+  const account = await syncHostedAccount();
+  if (!account) throw new Error("Impossible de finaliser la création du compte.");
+  return account;
+}
+
+async function loginHostedAccount(email: string, password: string) {
+  const clean = email.trim().toLowerCase();
+  const supabase = getSupabaseBrowserClient();
+  if (!supabase) throw new Error("Connexion hébergée indisponible.");
+  const { error } = await supabase.auth.signInWithPassword({ email: clean, password });
+  if (error) throw new Error("E-mail ou mot de passe incorrect.");
+  const account = await syncHostedAccount();
+  if (!account) throw new Error("Connexion impossible.");
+  return account;
+}
+
+async function logoutHostedAccount() {
+  const supabase = getSupabaseBrowserClient();
+  if (!supabase) return;
+  await supabase.auth.signOut();
+  writeCachedAccount(null);
+  window.dispatchEvent(new Event("offrescv-auth"));
+}
+
+export type SupportSnapshot = {
+  resume_profiles_count: number;
+  saved_jobs_count: number;
+  selected_jobs_count: number;
+  manual_jobs_count: number;
+  letters_count: number;
+  updated_at: string;
+};
+
+export type SupportUserRow = {
+  id: string;
+  email: string;
+  name: string;
+  role: "user" | "admin";
+  created_at: string;
+  last_login_at: string | null;
+  support_snapshots: SupportSnapshot[] | null;
+};
+
+export async function listSupportUsers() {
+  const supabase = getSupabaseBrowserClient();
+  if (!supabase) throw new Error("Supabase n'est pas configuré.");
+  const { data, error } = await supabase
+    .from(PROFILE_TABLE)
+    .select(
+      "id,email,name,role,created_at,last_login_at,support_snapshots(resume_profiles_count,saved_jobs_count,selected_jobs_count,manual_jobs_count,letters_count,updated_at)",
+    )
+    .order("created_at", { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data || []) as SupportUserRow[];
 }

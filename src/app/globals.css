@@ -595,6 +595,33 @@ html[data-theme="dark"] .kw-missing { background: #3b2a16; color: #fdba74; }
   align-items: center;
   flex-wrap: wrap;
 }
+.jobs-safety {
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+}
+.jobs-safety-toggle {
+  font-size: 0.9rem;
+}
+.jobs-safety-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+.jobs-custom-company {
+  max-width: 700px;
+}
 .jobs-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -614,6 +641,9 @@ html[data-theme="dark"] .kw-missing { background: #3b2a16; color: #fdba74; }
 .job-card .toolbar .btn { padding: 8px 12px; font-size: 0.86rem; }
 .job-card .pill,
 .job-card label.inline { justify-self: start; }
+.restricted-pill {
+  opacity: 0.9;
+}
 .followup-due { border-color: var(--danger); }
 .followup-flag { color: var(--danger); font-weight: 700; margin: 0; }
 @media (max-width: 1100px) {

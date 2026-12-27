@@ -7,6 +7,7 @@ import {
   USER_AGENT,
 } from "./config";
 import { finishScrapeRun, listUsersWithCv, getCv, startScrapeRun, upsertJob } from "./db";
+import { jobMatchesDate, listingPageIsPastDateFilter, normalizeDateFilter, type DateFilter } from "./job-search";
 import { searchQueriesForUser } from "./match";
 import type { SearchCriteria } from "./types";
 
@@ -114,6 +115,11 @@ function contractMatches(jobContract: string, wanted: string) {
   return hay.includes(needle);
 }
 
+function keepJobsForDate(jobs: ScrapedJob[], dateFilter: DateFilter) {
+  if (dateFilter === "all") return jobs;
+  return jobs.filter((job) => jobMatchesDate(job, dateFilter));
+}
+
 function parseFranceTravailTotal(html: string) {
   const match = html.match(/(\d[\d\s\u00a0]*)\s*offres?/i);
   if (!match) return 0;
@@ -191,7 +197,9 @@ export async function scrapeFranceTravail(
   contract = "",
   onBatch?: (jobs: ScrapedJob[]) => void,
   onWait?: (seconds: number) => void,
+  dateFilter: DateFilter = "all",
 ): Promise<ScrapedJob[]> {
+  const posted = normalizeDateFilter(dateFilter);
   const session: FetchSession = { cookies: new Map() };
   const page = await fetchPublic(franceTravailSearchUrl(what, where, contract), session);
   if (!page.ok) {
@@ -206,10 +214,12 @@ export async function scrapeFranceTravail(
       jobs.push(job);
     }
   };
-  addJobs(parseFranceTravailCards(page.text, contract));
+  const firstPage = parseFranceTravailCards(page.text, contract);
+  addJobs(keepJobsForDate(firstPage, posted));
   onBatch?.(jobs);
   const total = parseFranceTravailTotal(page.text);
   console.log(`France Travail « ${what} » : ${total || "?"} offre(s) publiques, ${jobs.length} lue(s) sur la 1re page`);
+  if (listingPageIsPastDateFilter(firstPage, posted)) return jobs;
   const nextPath = nextFranceTravailPath(page.text);
   let start = LISTING_PAGE_SIZE;
   while (jobs.length < limit && nextPath && (!total || start < total)) {
@@ -224,13 +234,15 @@ export async function scrapeFranceTravail(
       console.log(`France Travail pagination arrêtée : HTTP ${next.status}`);
       break;
     }
-    const batch = parseFranceTravailCards(next.text, contract);
-    if (!batch.length) break;
+    const parsed = parseFranceTravailCards(next.text, contract);
+    if (!parsed.length) break;
+    const batch = keepJobsForDate(parsed, posted);
     const before = jobs.length;
     addJobs(batch);
-    if (jobs.length === before) break;
-    onBatch?.(jobs.slice(before));
+    if (jobs.length > before) onBatch?.(jobs.slice(before));
     console.log(`France Travail « ${what} » : ${jobs.length} offre(s) lue(s)`);
+    if (listingPageIsPastDateFilter(parsed, posted)) break;
+    if (jobs.length === before && posted === "all") break;
     start += LISTING_PAGE_SIZE;
   }
   return jobs;
@@ -289,7 +301,9 @@ export async function scrapeMeteojob(
   contract = "",
   onBatch?: (jobs: ScrapedJob[]) => void,
   onWait?: (seconds: number) => void,
+  dateFilter: DateFilter = "all",
 ): Promise<ScrapedJob[]> {
+  const posted = normalizeDateFilter(dateFilter);
   const jobs: ScrapedJob[] = [];
   const seen = new Set<string>();
   let pageNumber = 1;
@@ -313,7 +327,7 @@ export async function scrapeMeteojob(
     if (!parsed.jobs.length) break;
     let added = 0;
     const batch: ScrapedJob[] = [];
-    for (const job of parsed.jobs) {
+    for (const job of keepJobsForDate(parsed.jobs, posted)) {
       if (seen.has(job.source_id) || jobs.length >= limit) continue;
       if (!contractMatches(job.contract, contract)) continue;
       seen.add(job.source_id);
@@ -322,8 +336,9 @@ export async function scrapeMeteojob(
       added += 1;
     }
     if (batch.length) onBatch?.(batch);
-    if (!added) break;
     console.log(`Meteojob « ${what} » : ${jobs.length} offre(s) lue(s)`);
+    if (listingPageIsPastDateFilter(parsed.jobs, posted)) break;
+    if (!added && posted === "all") break;
     if (total && pageNumber * LISTING_PAGE_SIZE >= total) break;
     pageNumber += 1;
   }
@@ -370,7 +385,9 @@ export async function scrapeHelloWork(
   contract = "",
   onBatch?: (jobs: ScrapedJob[]) => void,
   onWait?: (seconds: number) => void,
+  dateFilter: DateFilter = "all",
 ): Promise<ScrapedJob[]> {
+  const posted = normalizeDateFilter(dateFilter);
   const jobs: ScrapedJob[] = [];
   const seen = new Set<string>();
   let pageNumber = 1;
@@ -383,15 +400,18 @@ export async function scrapeHelloWork(
       if (pageNumber === 1) throw new Error(`HelloWork a répondu ${page.status}`);
       break;
     }
-    const batch = parseHelloWorkCards(page.text, contract).filter((job) => {
+    const parsed = parseHelloWorkCards(page.text, contract);
+    const batch = keepJobsForDate(parsed, posted).filter((job) => {
       if (seen.has(job.source_id) || jobs.length >= limit) return false;
       seen.add(job.source_id);
       jobs.push(job);
       return true;
     });
-    if (!batch.length) break;
-    onBatch?.(batch);
-    if (batch.length < 10) break;
+    if (batch.length) onBatch?.(batch);
+    if (listingPageIsPastDateFilter(parsed, posted)) break;
+    if (!parsed.length) break;
+    if (!batch.length && posted === "all") break;
+    if (parsed.length < 10) break;
     pageNumber += 1;
   }
   return jobs;
@@ -432,7 +452,9 @@ export async function scrapeLinkedIn(
   contract = "",
   onBatch?: (jobs: ScrapedJob[]) => void,
   onWait?: (seconds: number) => void,
+  dateFilter: DateFilter = "all",
 ): Promise<ScrapedJob[]> {
+  const posted = normalizeDateFilter(dateFilter);
   const jobs: ScrapedJob[] = [];
   const seen = new Set<string>();
   let start = 0;
@@ -453,14 +475,16 @@ export async function scrapeLinkedIn(
     }
     const parsed = parseLinkedInCards(page.text).filter((job) => contractMatches(`${job.title} ${job.contract}`, contract));
     const batch: ScrapedJob[] = [];
-    for (const job of parsed) {
+    for (const job of keepJobsForDate(parsed, posted)) {
       if (seen.has(job.source_id) || jobs.length >= limit) continue;
       seen.add(job.source_id);
       jobs.push(job);
       batch.push(job);
     }
-    if (!batch.length) break;
-    onBatch?.(batch);
+    if (batch.length) onBatch?.(batch);
+    if (listingPageIsPastDateFilter(parsed, posted)) break;
+    if (!parsed.length) break;
+    if (!batch.length && posted === "all") break;
     start += 25;
   }
   return jobs;
@@ -582,9 +606,10 @@ export async function runDailyScrape(criteria?: SearchCriteria) {
       queries.push({ what: "contrôleur de gestion", where: "", contract: "" });
     }
     const unique = expandQueries(queries);
+    const posted = normalizeDateFilter(criteria?.posted);
 
     const collect = (jobs: ScrapedJob[]) => {
-      for (const job of jobs) {
+      for (const job of keepJobsForDate(jobs, posted)) {
         const key = `${job.source}|${job.source_id}|${job.url}`;
         upsertJob(job);
         if (!seen.has(key)) {
@@ -599,7 +624,7 @@ export async function runDailyScrape(criteria?: SearchCriteria) {
       if (found >= DAILY_JOB_CAP) break;
       try {
         const remaining = DAILY_JOB_CAP - found;
-        const ft = await scrapeFranceTravail(query.what, query.where, remaining, query.contract, collect);
+        const ft = await scrapeFranceTravail(query.what, query.where, remaining, query.contract, collect, undefined, posted);
         notes.push(`France Travail « ${query.what} » : ${ft.length} offre(s)`);
       } catch (error) {
         notes.push(`France Travail « ${query.what} » : ${(error as Error).message}`);
@@ -611,7 +636,7 @@ export async function runDailyScrape(criteria?: SearchCriteria) {
       if (found >= DAILY_JOB_CAP) break;
       try {
         const remaining = DAILY_JOB_CAP - found;
-        const mj = await scrapeMeteojob(query.what, query.where, remaining, query.contract, collect);
+        const mj = await scrapeMeteojob(query.what, query.where, remaining, query.contract, collect, undefined, posted);
         notes.push(`Meteojob « ${query.what} » : ${mj.length} offre(s)`);
       } catch (error) {
         notes.push(`Meteojob « ${query.what} » : ${(error as Error).message}`);

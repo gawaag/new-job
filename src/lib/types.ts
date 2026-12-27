@@ -145,11 +145,14 @@ export type UserJob = {
   letter_variant: number;
 };
 
+export type DateFilter = "all" | "today" | "yesterday" | "week" | "month";
+
 export type SearchCriteria = {
   what: string;
   city: string;
   country: string;
   contract: string;
+  posted?: DateFilter;
 };
 
 export type ResumeBlockId =

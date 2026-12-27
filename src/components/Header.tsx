@@ -18,6 +18,9 @@ export function Header() {
     { href: "/mon-cv/", label: t("navCv"), match: (path: string) => path.startsWith("/mon-cv") },
     { href: "/formation/", label: t("navTraining"), match: (path: string) => path.startsWith("/formation") },
     { href: "/bots/", label: t("navSearch"), match: (path: string) => path.startsWith("/bots") },
+    ...(account?.role === "admin"
+      ? [{ href: "/admin/", label: t("navSupport"), match: (path: string) => path.startsWith("/admin") }]
+      : []),
   ];
 
   useEffect(() => {

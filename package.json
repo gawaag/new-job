@@ -9,6 +9,7 @@
     "lint": "eslint",
     "worker:daily": "tsx scripts/daily.ts",
     "worker:live": "tsx scripts/live-worker.ts",
+    "test:cv-parse": "tsx scripts/check-cv-parser-fixtures.ts",
     "sample": "tsx scripts/generate-sample.ts",
     "datasets": "tsx scripts/generate-finance-datasets.ts",
     "seed": "tsx scripts/seed-demo.ts",
@@ -16,6 +17,7 @@
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
+    "@supabase/supabase-js": "^2.121.0",
     "bcryptjs": "^3.0.3",
     "cheerio": "^1.2.0",
     "mammoth": "^1.13.1",

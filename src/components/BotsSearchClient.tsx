@@ -75,10 +75,11 @@ export function BotsSearchClient() {
   }
 
   function launch(next: SearchCriteria) {
-    setCriteria(next);
+    const withDate = { ...next, posted: dateFilter };
+    setCriteria(withDate);
     setLaunched(true);
-    persist(next, true, dateFilter);
-    void live.launchLive(next);
+    persist(withDate, true, dateFilter);
+    void live.launchLive(withDate);
   }
 
   function reset() {
@@ -91,7 +92,7 @@ export function BotsSearchClient() {
 
   function changeDate(next: DateFilter) {
     setDateFilter(next);
-    persist(criteria, launched, next);
+    persist({ ...criteria, posted: next }, launched, next);
   }
 
   return (
@@ -149,8 +150,9 @@ export function BotsSearchClient() {
           className="btn secondary"
           type="button"
           onClick={() => {
-            saveSearch(criteria);
-            const blob = new Blob([JSON.stringify(criteria, null, 2)], { type: "application/json" });
+            const saved = { ...criteria, posted: dateFilter };
+            saveSearch(saved);
+            const blob = new Blob([JSON.stringify(saved, null, 2)], { type: "application/json" });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;

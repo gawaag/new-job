@@ -65,9 +65,21 @@ function collapseSpacedHeading(line: string) {
 
 function headingKind(line: string) {
   const n = normalize(collapseSpacedHeading(line).replace(/\s+/g, " "));
-  if (["profil", "profil professionnel", "a propos", "accroche"].includes(n)) return "profil";
-  if (["competences", "competence", "skills"].includes(n)) return "competences";
-  if (["langues", "langue", "languages"].includes(n)) return "langues";
+  if (["profil", "profil professionnel", "a propos", "accroche", "resume profile", "profile"].includes(n)) return "profil";
+  if (
+    [
+      "competences",
+      "competence",
+      "skills",
+      "competences cles",
+      "competences techniques",
+      "hard skills",
+      "savoir faire",
+    ].includes(n)
+  ) {
+    return "competences";
+  }
+  if (["langues", "langue", "languages", "language"].includes(n)) return "langues";
   if (
     [
       "experiences professionnelles",
@@ -75,15 +87,29 @@ function headingKind(line: string) {
       "experiences",
       "experience",
       "parcours professionnel",
+      "experience professionnelle et associative",
     ].includes(n)
   ) {
     return "experiences";
   }
-  if (["education", "formation", "formations", "etudes"].includes(n)) return "formations";
-  if (["atouts", "qualites", "soft skills"].includes(n)) return "atouts";
+  if (["education", "formation", "formations", "etudes", "diplomes et formations", "diplomes formation"].includes(n)) {
+    return "formations";
+  }
+  if (["atouts", "qualites", "soft skills", "qualites personnelles"].includes(n)) return "atouts";
   if (["centres d interet", "centres dinteret", "loisirs", "centres d interets"].includes(n)) return "centres";
   if (["certifications", "certification"].includes(n)) return "certifications";
   if (["contact", "coordonnees"].includes(n)) return "contact";
+  if (
+    [
+      "experiences associatives",
+      "experience associative",
+      "engagement associatif",
+      "engagements associatifs",
+      "benevolat",
+    ].includes(n)
+  ) {
+    return "other";
+  }
   return "";
 }
 
@@ -105,6 +131,69 @@ function sectionLines(columns: LayoutColumn[], kind: string) {
     }
   }
   return collected;
+}
+
+type SectionRange = {
+  kind: string;
+  column: number;
+  startY: number;
+  endY: number;
+};
+
+function isDateRangeText(value: string) {
+  const text = clean(value.replace(/[–—]/g, "-"));
+  return (
+    /\b(19|20)\d{2}\b/.test(text) &&
+    (/\b(0?[1-9]|1[0-2])\/(19|20)\d{2}\s*-\s*(0?[1-9]|1[0-2])\/(19|20)\d{2}\b/.test(text) ||
+      /\b(0?[1-9]|1[0-2])\/(19|20)\d{2}\s*-\s*(present|présent|aujourd'hui|aujourd hui)\b/i.test(text) ||
+      /\b(19|20)\d{2}\s*-\s*(19|20)\d{2}\b/.test(text) ||
+      /\b(0?[1-9]|1[0-2])\/(19|20)\d{2}\b/.test(text))
+  );
+}
+
+function detectSectionRanges(columns: LayoutColumn[]) {
+  const ranges: SectionRange[] = [];
+  for (const column of columns) {
+    const headings = column.lines
+      .map((line) => ({ kind: headingKind(line.text), y: line.y }))
+      .filter((line) => line.kind);
+    if (!headings.length) continue;
+    for (let index = 0; index < headings.length; index++) {
+      const start = headings[index];
+      const next = headings[index + 1];
+      if (start.kind === "other") continue;
+      ranges.push({
+        kind: start.kind,
+        column: column.index,
+        startY: start.y,
+        endY: next ? next.y : Number.NEGATIVE_INFINITY,
+      });
+    }
+  }
+  return ranges;
+}
+
+function pickMainColumn(columns: LayoutColumn[]) {
+  return (
+    [...columns].sort((left, right) => {
+      const leftHeadingCount = left.lines.filter((line) => headingKind(line.text)).length;
+      const rightHeadingCount = right.lines.filter((line) => headingKind(line.text)).length;
+      if (rightHeadingCount !== leftHeadingCount) return rightHeadingCount - leftHeadingCount;
+      return right.lines.length - left.lines.length;
+    })[0] || columns[0]
+  );
+}
+
+function linesInRange(columns: LayoutColumn[], range: SectionRange, includeOtherColumns = false) {
+  const target = includeOtherColumns ? columns : columns.filter((column) => column.index === range.column);
+  return target
+    .flatMap((column) =>
+      column.lines.filter((line) => {
+        if (!includeOtherColumns && column.index !== range.column) return false;
+        return line.y < range.startY - 1 && line.y > range.endY + 1 && !headingKind(line.text);
+      }),
+    )
+    .sort((a, b) => b.y - a.y || a.x - b.x);
 }
 
 function prettyToken(value: string) {
@@ -213,8 +302,10 @@ function joinCompanyBuf(buf: string[]) {
 
 function looksLikeJobTitle(line: string) {
   if (!line || isBullet(line) || isDateLine(line) || headingKind(line) || line.length > 90) return false;
+  if (/^(et|and|avec|pour)\b/i.test(line.trim())) return false;
+  if (/^[a-zà-ÿ]/.test(line.trim())) return false;
   if (/[.!?]$/.test(line) && line.length > 40) return false;
-  return /contrôleur|controleur|controller|technicien|manager|consultant|ingénieur|ingenieur|assistant|chargé|charge d|analyste|business|développeur|developpeur|commercial|comptable/i.test(
+  return /contrôleur|controleur|contrôleuse|controleuse|controller|technicien|manager|consultant|ingénieur|ingenieur|assistant|chargé|charge d|analyste|business|développeur|developpeur|commercial|comptable/i.test(
     line,
   );
 }
@@ -253,11 +344,14 @@ function extractTitle(lines: string[]) {
   if (/contrôle\s*u?\s*r\s*de gestion/i.test(joined) && /opérationnel/i.test(joined)) {
     return "Contrôleur de gestion opérationnel";
   }
+  if (/contr[oô]leuse?\s+de\s+gestion/i.test(joined)) {
+    return "Contrôleuse de gestion";
+  }
   const spaced = lines.find((line) => /technicien|contrôleur|controleur|controller|helpdesk/i.test(line) && line === line.toUpperCase() && line.length < 70);
   return (
-    lines.find((line) => /contrôleur de gestion opérationnel|controleur de gestion operationnel/i.test(line)) ||
+    lines.find((line) => /contr[oô]leuse?\s+de gestion(?:\s+op[eé]rationnel(?:le)?)?|controleur de gestion operationnel/i.test(line)) ||
     spaced ||
-    lines.find((line) => line.length < 70 && /contrôleur|controleur|controller/i.test(line) && !headingKind(line)) ||
+    lines.find((line) => line.length < 70 && /contrôleur|controleur|controleuse|controller/i.test(line) && !headingKind(line)) ||
     ""
   );
 }
@@ -394,6 +488,118 @@ function parseInlineExperiences(lines: string[]): Experience[] {
   return jobs;
 }
 
+function parseInlineExperienceNodes(lines: LayoutLine[]) {
+  const jobs: Array<{ experience: Experience; y: number }> = [];
+  let current: { experience: Experience; y: number } | null = null;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const text = line.text;
+    if (headingKind(text) === "other") break;
+    const dateMatch = text.match(/(.+?)\s{2,}((?:janv|févr|fevr|mars|avr|mai|juin|juil|août|aout|sept|oct|nov|déc|dec|jan|fév|fev)[^]*\d{4}.*)$/i);
+    const sameLineDate = text.match(
+      /((?:janv|jan|févr|fevr|fév|fev|mars|avr|mai|juin|juil|août|aout|sept|oct|nov|déc|dec)\.?\s*\d{4}\s*[–-]\s*(?:(?:janv|jan|févr|fevr|fév|fev|mars|avr|mai|juin|juil|août|aout|sept|oct|nov|déc|dec)\.?\s*)?\d{4})/i,
+    );
+    if ((looksLikeJobTitle(text) || dateMatch) && !isBullet(text)) {
+      if (current) jobs.push(current);
+      const titlePart = dateMatch ? dateMatch[1] : sameLineDate ? text.replace(sameLineDate[1], "").trim() : text;
+      const dates = parseDateRange(dateMatch?.[2] || sameLineDate?.[1] || "");
+      const split = titlePart.split(/\s+[-–]\s+/);
+      current = {
+        y: line.y,
+        experience: {
+          job_title: clean(split[0] || titlePart),
+          company: clean(split.slice(1).join(" - ")),
+          location: "",
+          start_date: dates.start,
+          end_date: dates.end,
+          bullets: [],
+        },
+      };
+      continue;
+    }
+    if (!current) continue;
+    if (!current.experience.start_date && isDateLine(text)) {
+      const dates = parseDateRange(text);
+      current.experience.start_date = dates.start;
+      current.experience.end_date = dates.end;
+      continue;
+    }
+    if (!current.experience.company && !looksLikePlace(text) && !isDateLine(text) && text.length < 100 && !isBullet(text)) {
+      current.experience.company = text;
+      continue;
+    }
+    if (!current.experience.location && looksLikePlace(text) && text.length < 80) {
+      current.experience.location = text.split(" - ")[0];
+      continue;
+    }
+    if (isBullet(text)) current.experience.bullets.push(stripBullet(text));
+    else if (current.experience.bullets.length) {
+      current.experience.bullets[current.experience.bullets.length - 1] = clean(
+        `${current.experience.bullets[current.experience.bullets.length - 1]} ${text}`,
+      );
+    } else if (!isDateLine(text)) {
+      current.experience.bullets.push(text);
+    }
+  }
+  if (current) jobs.push(current);
+  return jobs.filter((row) => row.experience.job_title || row.experience.company);
+}
+
+function assignDatesByOrder(
+  entries: Array<{ y: number; experience: Experience }>,
+  dateLines: LayoutLine[],
+): Array<{ y: number; experience: Experience }> {
+  const dateValues = dateLines
+    .map((line) => clean(line.text))
+    .filter((line, index, all) => line && isDateRangeText(line) && all.findIndex((other) => normalize(other) === normalize(line)) === index)
+    .map((line) => parseDateRange(line))
+    .filter((date) => date.start || date.end);
+  if (!dateValues.length) return entries;
+  const out = [...entries];
+  const count = Math.min(out.length, dateValues.length);
+  for (let i = 0; i < count; i++) {
+    const entry = out[i];
+    if (!entry.experience.start_date) entry.experience.start_date = dateValues[i].start;
+    if (!entry.experience.end_date) entry.experience.end_date = dateValues[i].end;
+  }
+  return out;
+}
+
+function parseEducationBySection(lines: LayoutLine[], dateLines: LayoutLine[]): Education[] {
+  const content = lines.map((line) => clean(line.text)).filter(Boolean);
+  const years = dateLines
+    .map((line) => clean(line.text))
+    .filter((line, index, all) => isDateRangeText(line) && all.findIndex((other) => normalize(other) === normalize(line)) === index)
+    .map((line) => {
+      const match = line.match(/\b(19|20)\d{2}\b/g);
+      if (!match || !match.length) return "";
+      return match.length >= 2 ? `${match[0]} - ${match[1]}` : match[0];
+    })
+    .filter(Boolean);
+  const rows: Education[] = [];
+  let pendingDegree = "";
+  for (const line of content) {
+    if (/^(master|mast[eè]re|mba|licence|bachelor|programme|dipl[oô]me|baccalaur[eé]at)/i.test(line)) {
+      if (pendingDegree) rows.push({ degree: pendingDegree, institution: "", location: "", year: "" });
+      pendingDegree = line;
+      continue;
+    }
+    if (pendingDegree) {
+      const locationMatch = line.match(/([A-ZÀ-Ÿ][a-zà-ÿ-]+(?:[-\s][A-ZÀ-Ÿ][a-zà-ÿ-]+)*,\s*[A-ZÀ-Ÿ][a-zà-ÿ-]+)$/);
+      rows.push({
+        degree: pendingDegree,
+        institution: line.replace(/\s{2,}/g, " "),
+        location: locationMatch ? locationMatch[1] : "",
+        year: "",
+      });
+      pendingDegree = "";
+    }
+  }
+  if (pendingDegree) rows.push({ degree: pendingDegree, institution: "", location: "", year: "" });
+  for (let i = 0; i < rows.length && i < years.length; i++) rows[i].year = years[i];
+  return rows.filter((row) => row.degree || row.institution);
+}
+
 function parseEducation(schoolLines: LayoutLine[], degreeLines: string[]): Education[] {
   const schools: Array<{ institution: string; location: string; year: string }> = [];
   let buf: string[] = [];
@@ -434,6 +640,9 @@ function parseEducation(schoolLines: LayoutLine[], degreeLines: string[]): Educa
 
 function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
   const lines = allLines(columns).map((line) => line.text);
+  const mainColumn = pickMainColumn(columns);
+  const ranges = detectSectionRanges(columns);
+  const rangeFor = (kind: string) => ranges.find((range) => range.kind === kind && range.column === mainColumn.index) || ranges.find((range) => range.kind === kind);
   const email = extractEmail(rawText);
   const phone = extractPhone(rawText);
   const location =
@@ -441,19 +650,46 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
     lines.find((line) => /\d{5}/.test(line)) ||
     "";
 
-  const profil = sectionLines(columns, "profil")
-    .map((line) => line.text)
+  const firstHeading = mainColumn.lines.find((line) => headingKind(line.text));
+  const profileRange = rangeFor("profil");
+  const profileLines = profileRange ? linesInRange(columns, profileRange, false) : sectionLines(columns, "profil");
+  const introLines = firstHeading
+    ? mainColumn.lines.filter(
+        (line) =>
+          line.y > firstHeading.y + 1 &&
+          line.text.length > 30 &&
+          !extractEmail(line.text) &&
+          !extractPhone(line.text) &&
+          !/linkedin|permis|mobilit/i.test(line.text),
+      )
+    : [];
+  const profil = [...profileLines.map((line) => line.text), ...introLines.map((line) => line.text)]
+    .filter(Boolean)
     .join(" ");
-  const skills = splitList(sectionLines(columns, "competences").map((line) => line.text)).filter(
+
+  const competencesRange = rangeFor("competences");
+  const competencesLines = competencesRange ? linesInRange(columns, competencesRange, false).map((line) => line.text) : sectionLines(columns, "competences").map((line) => line.text);
+  const skills = splitList(competencesLines).filter(
     (item) =>
       item.length < 40 &&
       !/guyancourt|florine|mensil|mesnil|amelot|créteil|creteil|bagneux|education|intérêt|interet|anglais|français|@|\d{5}/i.test(
         item,
       ),
   );
-  const languages = sectionLines(columns, "langues")
+
+  const languageLines = [
+    ...sectionLines(columns, "langues"),
+    ...(competencesRange ? linesInRange(columns, competencesRange, false) : []),
+  ]
+    .map((line) => line.text)
+    .flatMap((text) => {
+      const inline = text.match(/langues?\s*:\s*(.+)$/i);
+      if (!inline) return [text];
+      return inline[1].split(/\s*\|\s*|\s*;\s*/);
+    });
+  const languages = languageLines
     .flatMap((line) => {
-      const text = clean(line.text.replace(/\s*:\s*/, " : "));
+      const text = clean(line.replace(/\s*:\s*/, " : "));
       const paired = text.match(/^(Français|Anglais|Espagnol|Allemand|Italien|Arabe)\s+(Courant|Professionnel|Bilingue|Notions|Intermédiaire|Avancé|Maternel|Langue maternelle)$/i);
       if (paired) return [`${paired[1]} : ${paired[2]}`];
       return [text.replace(/^([A-ZÀ-Ÿ]+)/, (word) => word[0] + word.slice(1).toLowerCase())];
@@ -469,6 +705,7 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
 
   const experienceHeading = allLines(columns).find((line) => headingKind(line.text) === "experiences");
   const educationHeading = allLines(columns).find((line) => headingKind(line.text) === "formations");
+  const experienceRange = rangeFor("experiences");
   const companyColumn = experienceHeading ? columns[experienceHeading.column] : columns[0];
   const detailColumn = experienceHeading && columns[experienceHeading.column + 1] ? columns[experienceHeading.column + 1] : null;
 
@@ -488,7 +725,16 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
     return true;
   });
 
-  let experience = parseExperienceBlocks(companyLines, detailColumn ? detailLines : []);
+  let experience: Experience[] = [];
+  if (experienceRange) {
+    const expLines = linesInRange(columns, experienceRange, false);
+    const expNodes = parseInlineExperienceNodes(expLines);
+    const dateLines = linesInRange(columns, experienceRange, true).filter(
+      (line) => line.column !== experienceRange.column && isDateRangeText(line.text),
+    );
+    experience = assignDatesByOrder(expNodes, dateLines).map((row) => row.experience);
+  }
+  if (!experience.length) experience = parseExperienceBlocks(companyLines, detailColumn ? detailLines : []);
   if (experience.length < 1) {
     const fallbackLines = sectionLines(columns, "experiences").map((line) => line.text);
     experience = parseInlineExperiences(fallbackLines.length ? fallbackLines : lines);
@@ -506,7 +752,16 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
           .filter((line) => /master|baccalauréat|baccalaureat|licence|bts|dut|mastère/i.test(line.text))
           .map((line) => line.text)
   );
-  let education = parseEducation(schoolLines, degreeLines);
+  let education: Education[] = [];
+  const educationRange = rangeFor("formations");
+  if (educationRange) {
+    const eduLines = linesInRange(columns, educationRange, false);
+    const eduDates = linesInRange(columns, educationRange, true).filter(
+      (line) => line.column !== educationRange.column && isDateRangeText(line.text),
+    );
+    education = parseEducationBySection(eduLines, eduDates);
+  }
+  if (!education.length) education = parseEducation(schoolLines, degreeLines);
   if (!education.length) {
     education = parseEducation(sectionLines(columns, "formations"), degreeLines);
   }

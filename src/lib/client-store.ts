@@ -1,6 +1,7 @@
 import { currentUserId } from "./client-auth";
 import { demoAmineResume } from "./demo-resume";
 import { emptyResume, normalizeResume } from "./resume";
+import { queueSupportSnapshotSync } from "./support-sync";
 import type { Job, JobStatus, ResumeData, ResumeTheme, SearchCriteria } from "./types";
 
 export type JobState = Record<string, { selected: boolean; status: JobStatus; appliedAt?: string }>;
@@ -197,6 +198,8 @@ export function saveResume(resume: ResumeData) {
   writeProfile(index.activeId, resume);
   const legacy = scoped("resume");
   if (legacy) window.localStorage.setItem(legacy, JSON.stringify(normalizeResume(resume)));
+  const userId = currentUserId();
+  if (userId) queueSupportSnapshotSync(userId);
 }
 
 export function loadResumeEn(): ResumeData | null {
@@ -227,6 +230,8 @@ export function saveJobState(state: JobState) {
   const key = scoped("jobs");
   if (!key) return;
   window.localStorage.setItem(key, JSON.stringify(state));
+  const userId = currentUserId();
+  if (userId) queueSupportSnapshotSync(userId);
 }
 
 export function loadManualJobs(): Job[] {
@@ -245,6 +250,8 @@ export function saveManualJobs(jobs: Job[]) {
   const key = scoped("manualJobs");
   if (!key) throw new Error("Connectez-vous pour enregistrer une offre.");
   window.localStorage.setItem(key, JSON.stringify(jobs));
+  const userId = currentUserId();
+  if (userId) queueSupportSnapshotSync(userId);
 }
 
 export function addManualJob(input: { title: string; company: string; description: string }): Job {
@@ -275,17 +282,18 @@ export function findStoredJob(id: string, published: Job[] = []) {
 }
 
 export function loadSearch(): SearchCriteria {
-  if (typeof window === "undefined") return { what: "", city: "", country: "France", contract: "" };
+  if (typeof window === "undefined") return { what: "", city: "", country: "France", contract: "", posted: "all" };
   try {
     return {
       what: "",
       city: "",
       country: "France",
       contract: "",
+      posted: "all",
       ...(JSON.parse(window.localStorage.getItem("offrescv.search") || "{}") as Partial<SearchCriteria>),
     };
   } catch {
-    return { what: "", city: "", country: "France", contract: "" };
+    return { what: "", city: "", country: "France", contract: "", posted: "all" };
   }
 }
 
@@ -351,6 +359,8 @@ export function saveLetter(jobId: string, letter: string) {
   const all = JSON.parse(window.localStorage.getItem(key) || "{}") as Record<string, string>;
   all[jobId] = letter;
   window.localStorage.setItem(key, JSON.stringify(all));
+  const userId = currentUserId();
+  if (userId) queueSupportSnapshotSync(userId);
 }
 
 export function loadLetterEn(jobId: string) {
@@ -408,6 +418,8 @@ export function saveLettersMap(letters: Record<string, string>) {
   const key = scoped("letters");
   if (!key) throw new Error("Connectez-vous pour enregistrer vos lettres.");
   window.localStorage.setItem(key, JSON.stringify(letters));
+  const userId = currentUserId();
+  if (userId) queueSupportSnapshotSync(userId);
 }
 
 export function loadOfferThemesMap(): Record<string, ResumeTheme> {
@@ -457,6 +469,8 @@ export function replaceProfiles(index: { activeId: string; items: ResumeProfileM
   const active = resumes[index.activeId] || emptyResume();
   const legacy = scoped("resume");
   if (legacy) window.localStorage.setItem(legacy, JSON.stringify(normalizeResume(active)));
+  const userId = currentUserId();
+  if (userId) queueSupportSnapshotSync(userId);
 }
 
 export { loadSiteTheme, saveSiteTheme, type SiteTheme } from "./site-prefs";

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { LIVE_PAGES_PER_SOURCE } from "./config";
 import { hasJob, hasJobUrl, listJobs, upsertJob } from "./db";
+import { jobMatchesDate, normalizeDateFilter, type DateFilter } from "./job-search";
 import {
   scrapeFranceTravail,
   scrapeHelloWork,
@@ -65,6 +66,7 @@ const LIVE_SOURCES: Array<{
     contract: string,
     onBatch?: (jobs: ScrapedJob[]) => void,
     onWait?: (seconds: number) => void,
+    dateFilter?: DateFilter,
   ) => Promise<ScrapedJob[]>;
 }> = [
   { id: "francetravail", label: "France Travail", limit: LIVE_PAGES_PER_SOURCE * 20, scrape: scrapeFranceTravail },
@@ -132,11 +134,15 @@ export function startLiveSearch(criteria: SearchCriteria) {
 async function runLiveSearch(criteria: SearchCriteria) {
   const what = criteria.what.trim() || "contrôleur de gestion";
   const where = criteria.city.trim() || (criteria.country && criteria.country !== "France" ? criteria.country : "");
+  const posted = normalizeDateFilter(criteria.posted);
   status = {
     ...emptyStatus(),
     running: true,
     startedAt: new Date().toISOString(),
-    message: `Recherche en direct pour « ${what} ».`,
+    message:
+      posted === "all"
+        ? `Recherche en direct pour « ${what} ».`
+        : `Recherche en direct pour « ${what} », période choisie avant le lancement.`,
     totalOffers: listJobs().length,
   };
 
@@ -144,6 +150,7 @@ async function runLiveSearch(criteria: SearchCriteria) {
   const collect = (sourceId: string, jobs: ScrapedJob[]) => {
     const source = status.sources.find((item) => item.id === sourceId);
     for (const job of jobs) {
+      if (!jobMatchesDate(job, posted)) continue;
       const key = `${job.source}|${job.source_id}|${job.url}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -186,6 +193,7 @@ async function runLiveSearch(criteria: SearchCriteria) {
           status.delaySeconds = seconds;
           status.message = `Pause de ${seconds} secondes avant la page suivante de ${source.label}.`;
         },
+        posted,
       );
       if (row) {
         row.state = "done";

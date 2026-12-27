@@ -1,6 +1,7 @@
 import http from "node:http";
 import { LIVE_WORKER_PORT } from "../src/lib/config";
 import { getLiveSearchStatus, startLiveSearch } from "../src/lib/live-search";
+import { normalizeDateFilter } from "../src/lib/job-search";
 import type { SearchCriteria } from "../src/lib/types";
 
 const allowed = new Set(["http://localhost:3001", "http://127.0.0.1:3001"]);
@@ -46,6 +47,7 @@ const server = http.createServer(async (req, res) => {
         city: String(body.city || ""),
         country: String(body.country || "France"),
         contract: String(body.contract || ""),
+        posted: normalizeDateFilter(body.posted),
       };
       const already = getLiveSearchStatus().running;
       if (!already) void startLiveSearch(criteria);

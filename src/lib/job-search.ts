@@ -1,6 +1,6 @@
-import type { Job, SearchCriteria } from "./types";
+import type { DateFilter, Job, SearchCriteria } from "./types";
 
-export type DateFilter = "all" | "today" | "yesterday" | "week" | "month";
+export type { DateFilter };
 
 export type SearchPreset = {
   id: string;
@@ -202,6 +202,11 @@ export function parsePostedAt(raw: string | undefined, now = new Date()): Date |
   return null;
 }
 
+export function normalizeDateFilter(value: unknown): DateFilter {
+  if (value === "today" || value === "yesterday" || value === "week" || value === "month") return value;
+  return "all";
+}
+
 export function jobMatchesDate(job: Pick<Job, "posted_at">, filter: DateFilter, now = new Date()) {
   if (filter === "all") return true;
   const posted = parsePostedAt(job.posted_at, now);
@@ -218,8 +223,31 @@ export function jobMatchesDate(job: Pick<Job, "posted_at">, filter: DateFilter, 
   return postedDay.getFullYear() === today.getFullYear() && postedDay.getMonth() === today.getMonth();
 }
 
+function oldestDayForFilter(filter: DateFilter, now: Date) {
+  const today = startOfDay(now);
+  if (filter === "today") return today;
+  if (filter === "yesterday") return startOfDay(addDays(today, -1));
+  if (filter === "week") return startOfWeekMonday(today);
+  if (filter === "month") return new Date(today.getFullYear(), today.getMonth(), 1);
+  return null;
+}
+
+export function listingPageIsPastDateFilter(
+  jobs: Array<Pick<Job, "posted_at">>,
+  filter: DateFilter,
+  now = new Date(),
+) {
+  const oldest = oldestDayForFilter(filter, now);
+  if (!oldest || !jobs.length) return false;
+  const dated = jobs
+    .map((job) => parsePostedAt(job.posted_at, now))
+    .filter((value): value is Date => Boolean(value));
+  if (!dated.length) return false;
+  return dated.every((posted) => startOfDay(posted) < oldest);
+}
+
 export function emptySearch(): SearchCriteria {
-  return { what: "", city: "", country: "France", contract: "" };
+  return { what: "", city: "", country: "France", contract: "", posted: "all" };
 }
 
 export function searchIsEmpty(search: SearchCriteria) {

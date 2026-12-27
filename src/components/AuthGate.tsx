@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSitePrefs } from "@/components/SitePrefs";
-import { currentAccount, ensureDemoAccounts } from "@/lib/client-auth";
+import { currentAccount, ensureDemoAccounts, isHostedAuthEnabled } from "@/lib/client-auth";
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
   const { t } = useSitePrefs();
@@ -11,10 +11,17 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   const [ok, setOk] = useState(false);
 
   useEffect(() => {
-    ensureDemoAccounts().then(() => {
+    const refresh = () =>
+      ensureDemoAccounts().then(() => {
+        setOk(Boolean(currentAccount()));
+        setReady(true);
+      });
+    void refresh();
+    const sync = () => {
       setOk(Boolean(currentAccount()));
-      setReady(true);
-    });
+    };
+    window.addEventListener("offrescv-auth", sync);
+    return () => window.removeEventListener("offrescv-auth", sync);
   }, []);
 
   if (!ready) return <p className="muted">{t("loading")}</p>;
@@ -22,7 +29,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     return (
       <article className="card stack">
         <h2>{t("gateTitle")}</h2>
-        <p>{t("gateBody")}</p>
+        <p>{isHostedAuthEnabled() ? t("gateBodyHosted") : t("gateBody")}</p>
         <div className="toolbar">
           <Link className="btn" href="/connexion">
             {t("login")}

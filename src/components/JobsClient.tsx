@@ -5,11 +5,13 @@ import { useEffect, useMemo, useState } from "react";
 import { LiveSearchProgress } from "@/components/LiveSearchProgress";
 import { SearchPanel } from "@/components/SearchPanel";
 import { useSitePrefs } from "@/components/SitePrefs";
+import { currentUserId } from "@/lib/client-auth";
 import { addManualJob, loadJobState, loadManualJobs, loadResume, loadSearch, saveJobState, saveSearch, type JobState } from "@/lib/client-store";
 import { useLiveSearch } from "@/lib/use-live-search";
 import { emptySearch, jobMatchesDate, jobMatchesSearch, parsePostedAt, type DateFilter } from "@/lib/job-search";
 import { structureOffer } from "@/lib/job-structure";
 import { scoreJob } from "@/lib/match";
+import { isRestrictedJob, normalizeRestrictedText } from "@/lib/restricted-jobs-filter";
 import { resumeToCvData } from "@/lib/resume";
 import type { Job, JobStatus, SearchCriteria } from "@/lib/types";
 
@@ -24,6 +26,16 @@ function loadDateFilter(): DateFilter {
 }
 
 type FeedJob = Job & { id: number };
+type RestrictedReason = { restricted: boolean; reason?: string };
+type RowItem = FeedJob & {
+  selected: number;
+  status: JobStatus;
+  appliedAt?: string;
+  match_score: number;
+  restrictedInfo: RestrictedReason;
+  customExcluded: boolean;
+  customExcludedLabel?: string;
+};
 
 const COLUMNS: Array<{ id: string; labelKey: "jobsColTodo" | "jobsColApplied" | "jobsColFollowup" | "jobsColInterview" | "jobsColDone"; statuses: JobStatus[] }> = [
   { id: "todo", labelKey: "jobsColTodo", statuses: ["open"] },
@@ -53,6 +65,20 @@ function followupDue(status: JobStatus, appliedAt?: string) {
   return (status === "applied" || status === "followup") && daysSince(appliedAt) >= 7;
 }
 
+function companiesStorageKey(userId: string) {
+  if (!userId) return "";
+  return `offrescv.${userId}.excludeCompanies`;
+}
+
+function restrictedStorageKey(userId: string) {
+  if (!userId) return "";
+  return `offrescv.${userId}.excludeRestricted`;
+}
+
+function parseExcludedCompanies(raw: string) {
+  return Array.from(new Set(raw.split(/[\n,;]+/).map((item) => item.trim()).filter(Boolean)));
+}
+
 export function JobsClient() {
   const { t } = useSitePrefs();
   const [jobs, setJobs] = useState<FeedJob[]>([]);
@@ -68,6 +94,9 @@ export function JobsClient() {
   const [launched, setLaunched] = useState(false);
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [userId, setUserId] = useState("");
+  const [excludeRestricted, setExcludeRestricted] = useState(true);
+  const [excludedCompaniesText, setExcludedCompaniesText] = useState("");
 
   function reloadJobs() {
     fetch(`/jobs.json?t=${Date.now()}`)
@@ -83,38 +112,80 @@ export function JobsClient() {
   const live = useLiveSearch(reloadJobs);
 
   useEffect(() => {
+    const accountId = currentUserId();
+    setUserId(accountId);
     setState(loadJobState());
     setCv(resumeToCvData(loadResume()));
     setCriteria(loadSearch());
     setDateFilter(loadDateFilter());
     setLaunched(window.localStorage.getItem(LAUNCH_KEY) === "1");
+    if (accountId) {
+      setExcludeRestricted(window.localStorage.getItem(restrictedStorageKey(accountId)) !== "0");
+      setExcludedCompaniesText(window.localStorage.getItem(companiesStorageKey(accountId)) || "");
+    }
     reloadJobs();
   }, []);
+
+  useEffect(() => {
+    if (!userId) return;
+    window.localStorage.setItem(restrictedStorageKey(userId), excludeRestricted ? "1" : "0");
+  }, [userId, excludeRestricted]);
+
+  useEffect(() => {
+    if (!userId) return;
+    window.localStorage.setItem(companiesStorageKey(userId), excludedCompaniesText);
+  }, [userId, excludedCompaniesText]);
+
+  const excludedCompanies = useMemo(() => parseExcludedCompanies(excludedCompaniesText), [excludedCompaniesText]);
+  const excludedCompaniesNormalized = useMemo(
+    () => excludedCompanies.map((item) => normalizeRestrictedText(item)).filter(Boolean),
+    [excludedCompanies],
+  );
 
   const rows = useMemo(() => {
     return jobs
       .map((job) => {
         const current = state[String(job.id)] || { selected: true, status: "open" as JobStatus };
+        const restrictedInfo = isRestrictedJob(job);
+        const normalizedCompany = normalizeRestrictedText(job.company || "");
+        const customExcludedLabel =
+          excludedCompanies.find((label, index) => {
+            const normalized = excludedCompaniesNormalized[index];
+            return normalized ? normalizedCompany.includes(normalized) : false;
+          }) || undefined;
         return {
           ...job,
           selected: current.selected ? 1 : 0,
           status: current.status,
           appliedAt: current.appliedAt,
           match_score: cv ? scoreJob(cv, job, cv.professional_title, cv.location) : 0,
+          restrictedInfo,
+          customExcluded: Boolean(customExcludedLabel),
+          customExcludedLabel,
         };
       })
       .filter((job) => job.status !== "hidden")
       .filter((job) => (launched ? jobMatchesSearch(job, criteria) : true))
       .filter((job) => jobMatchesDate(job, dateFilter))
       .sort((a, b) => b.match_score - a.match_score);
-  }, [jobs, state, cv, launched, criteria, dateFilter]);
+  }, [jobs, state, cv, launched, criteria, dateFilter, excludedCompanies, excludedCompaniesNormalized]);
+
+  const restrictedHiddenCount = useMemo(() => {
+    if (!excludeRestricted) return 0;
+    return rows.filter((job) => job.restrictedInfo.restricted || job.customExcluded).length;
+  }, [rows, excludeRestricted]);
+
+  const filteredRows = useMemo(() => {
+    if (!excludeRestricted) return rows;
+    return rows.filter((job) => !job.restrictedInfo.restricted && !job.customExcluded);
+  }, [rows, excludeRestricted]);
 
   const visibleRows = useMemo(() => {
-    if (statusFilter === "all") return rows;
+    if (statusFilter === "all") return filteredRows;
     const column = COLUMNS.find((item) => item.id === statusFilter);
-    if (!column) return rows;
-    return rows.filter((job) => column.statuses.includes(job.status));
-  }, [rows, statusFilter]);
+    if (!column) return filteredRows;
+    return filteredRows.filter((job) => column.statuses.includes(job.status));
+  }, [filteredRows, statusFilter]);
   const missingDateCount = useMemo(() => jobs.filter((job) => !parsePostedAt(job.posted_at)).length, [jobs]);
   const visibleTotal = useMemo(
     () => jobs.filter((job) => (state[String(job.id)]?.status || "open") !== "hidden").length,
@@ -152,19 +223,20 @@ export function JobsClient() {
         criteria={criteria}
         dateFilter={dateFilter}
         launched={launched}
-        resultCount={rows.length}
+        resultCount={filteredRows.length}
         totalCount={visibleTotal}
         missingDateCount={missingDateCount}
         onCriteriaChange={setCriteria}
         onDateFilterChange={(next) => {
           setDateFilter(next);
-          persistSearch(criteria, launched, next);
+          persistSearch({ ...criteria, posted: next }, launched, next);
         }}
         onLaunch={(next) => {
-          setCriteria(next);
+          const withDate = { ...next, posted: dateFilter };
+          setCriteria(withDate);
           setLaunched(true);
-          persistSearch(next, true, dateFilter);
-          void live.launchLive(next);
+          persistSearch(withDate, true, dateFilter);
+          void live.launchLive(withDate);
         }}
         onReset={() => {
           const cleared = emptySearch();
@@ -198,10 +270,10 @@ export function JobsClient() {
               type="button"
               onClick={() => setStatusFilter("all")}
             >
-              {t("jobsFilterAll")} · {rows.length}
+              {t("jobsFilterAll")} · {filteredRows.length}
             </button>
             {COLUMNS.map((column) => {
-              const count = rows.filter((job) => column.statuses.includes(job.status)).length;
+              const count = filteredRows.filter((job) => column.statuses.includes(job.status)).length;
               return (
                 <button
                   key={column.id}
@@ -214,12 +286,41 @@ export function JobsClient() {
               );
             })}
           </div>
+          <div className="jobs-safety">
+            <label className="inline jobs-safety-toggle">
+              <input
+                type="checkbox"
+                checked={excludeRestricted}
+                onChange={(event) => setExcludeRestricted(event.target.checked)}
+              />
+              {t("jobsExcludeRestricted")}
+            </label>
+            {excludeRestricted && restrictedHiddenCount > 0 ? (
+              <div className="jobs-safety-note">
+                <span className="muted">
+                  {restrictedHiddenCount} {restrictedHiddenCount > 1 ? t("jobsHiddenMany") : t("jobsHiddenOne")}
+                </span>
+                <button className="link-btn" type="button" onClick={() => setExcludeRestricted(false)}>
+                  {t("jobsRevealHidden")}
+                </button>
+              </div>
+            ) : null}
+          </div>
         </div>
+        <label className="stack jobs-custom-company">
+          <span>{t("jobsExcludeCompanies")}</span>
+          <input
+            value={excludedCompaniesText}
+            onChange={(event) => setExcludedCompaniesText(event.target.value)}
+            placeholder={t("jobsExcludeCompaniesPh")}
+          />
+          <span className="muted">{t("jobsExcludeCompaniesHelp")}</span>
+        </label>
         {visibleRows.length === 0 ? (
           <p className="muted">{t("jobsNoMatch")}</p>
         ) : (
           <div className="jobs-grid">
-            {visibleRows.map((job) => {
+            {visibleRows.map((job: RowItem) => {
               const offer = structureOffer(job);
               const due = followupDue(job.status, job.appliedAt);
               const column = COLUMNS.find((item) => item.statuses.includes(job.status));
@@ -234,6 +335,16 @@ export function JobsClient() {
                   <p className="muted job-card-meta">{t("jobsPosted")} : {offer.postedAt}</p>
                   {job.appliedAt ? <p className="muted job-card-meta">{t("jobsAppliedOn")} : {job.appliedAt.split("-").reverse().join("/")}</p> : null}
                   {column ? <span className="pill">{t(column.labelKey)}</span> : null}
+                  {!excludeRestricted && (job.restrictedInfo.restricted || job.customExcluded) ? (
+                    <span className="pill restricted-pill" title={job.customExcluded ? `Entreprise exclue : ${job.customExcludedLabel}` : job.restrictedInfo.reason}>
+                      {job.customExcluded ? t("jobsExcludedCompanyBadge") : t("jobsRestrictedBadge")}
+                    </span>
+                  ) : null}
+                  {!excludeRestricted && (job.restrictedInfo.reason || job.customExcludedLabel) ? (
+                    <p className="muted job-card-meta">
+                      {job.customExcluded ? `Entreprise exclue : ${job.customExcludedLabel}` : job.restrictedInfo.reason}
+                    </p>
+                  ) : null}
                   {due ? <p className="followup-flag">{t("jobsFollowupDue")}</p> : null}
                   <label className="inline">
                     <input
