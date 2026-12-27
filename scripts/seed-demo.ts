@@ -20,7 +20,7 @@ async function main() {
     const samplePath = path.join(process.cwd(), "samples", "CV_Amine_Chebaibi.pdf");
     const buffer = fs.readFileSync(samplePath);
     const extracted = await extractCvText("CV_Amine_Chebaibi.pdf", buffer);
-    const parsed = parseCv(extracted.text, extracted.items);
+    const parsed = parseCv(extracted.text, extracted.items, extracted.pageWidth, extracted.photo);
     const stored = path.join(UPLOAD_DIR, `demo-${user.id}.pdf`);
     fs.writeFileSync(stored, buffer);
     saveCv(user.id, "CV_Amine_Chebaibi.pdf", stored, extracted.text, parsed);

@@ -13,7 +13,7 @@ import type {
 
 const MONTHS: Array<{ num: string; short: string; keys: string[] }> = [
   { num: "01", short: "Janv.", keys: ["01", "1", "janv", "janvier"] },
-  { num: "02", short: "Févr.", keys: ["02", "2", "fevr", "févr", "fevrier", "février"] },
+  { num: "02", short: "Févr.", keys: ["02", "2", "fevr", "févr", "fev", "fév", "fevrier", "février"] },
   { num: "03", short: "Mars", keys: ["03", "3", "mars"] },
   { num: "04", short: "Avr.", keys: ["04", "4", "avr", "avril"] },
   { num: "05", short: "Mai", keys: ["05", "5", "mai"] },

@@ -20,6 +20,7 @@
 /.next-letter/
 /.next-pdf-route/
 /.next-translate-build/
+/.next-cv-parse/
 /out/
 
 # production

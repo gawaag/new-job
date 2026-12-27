@@ -104,7 +104,7 @@ function uniqueMissions(missions: string[]) {
 function skillLooksClean(value: string) {
   return (
     value.length > 1 &&
-    value.length < 40 &&
+    value.length <= 72 &&
     !PLACE_WORDS.test(value) &&
     !hasEmail(value) &&
     !hasPhone(value) &&

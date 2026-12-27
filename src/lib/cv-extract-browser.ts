@@ -1,5 +1,6 @@
 import { columnsFromItems, flattenColumns, flattenTwoColumns, detectTwoColumnLayout, type TextItem } from "./cv-columns";
 import { parseCv } from "./cv-parse";
+import { extractPortraitPhoto } from "./cv-photo";
 import { cleanResume } from "./skills/cv-cleaner";
 import { cvDataToResume } from "./resume";
 import type { ResumeData } from "./types";
@@ -53,9 +54,16 @@ async function extractPdfResume(file: File) {
     const layout = detectTwoColumnLayout(pageItems, viewport.width);
     pages.push(layout.kind === "two" ? flattenTwoColumns(layout) : flattenColumns(columnsFromItems(pageItems, viewport.width)));
   }
-  const parsed = parseCv(pages.join("\n\n"), items, pageWidth);
+  let photo: string | null = null;
+  try {
+    photo = await extractPortraitPhoto(doc, pdfjs);
+  } catch {
+    photo = null;
+  }
+  const parsed = parseCv(pages.join("\n\n"), items, pageWidth, photo);
   const resume = cvDataToResume(parsed);
   resume.raw_text = pages.join("\n\n");
+  if (photo) resume.identite.photo_url = photo;
   return resume;
 }
 

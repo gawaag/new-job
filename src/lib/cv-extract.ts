@@ -1,5 +1,6 @@
-import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { columnsFromItems, detectTwoColumnLayout, flattenColumns, flattenTwoColumns, type TextItem } from "./cv-columns";
+import { extractPortraitPhoto } from "./cv-photo";
 
 export type { TextItem };
 
@@ -30,11 +31,13 @@ export async function extractPdfLayout(buffer: Buffer) {
     pageTexts.push(layout.kind === "two" ? flattenTwoColumns(layout) : flattenColumns(columnsFromItems(pageItems, viewport.width)));
   }
 
-  return { text: pageTexts.join("\n\n"), items, pageWidth };
-}
-
-async function extractPdfPhoto() {
-  return null as string | null;
+  let photo: string | null = null;
+  try {
+    photo = await extractPortraitPhoto(pdf, { OPS });
+  } catch {
+    photo = null;
+  }
+  return { text: pageTexts.join("\n\n"), items, pageWidth, photo };
 }
 
 async function extractDocxText(buffer: Buffer) {
@@ -63,9 +66,7 @@ export async function extractCvText(filename: string, buffer: Buffer) {
     return { text: await extractDocxText(buffer), items: [] as TextItem[], photo: null as string | null, pageWidth: 595 };
   }
   if (lower.endsWith(".pdf")) {
-    const layout = await extractPdfLayout(buffer);
-    const photo = await extractPdfPhoto();
-    return { ...layout, photo };
+    return extractPdfLayout(buffer);
   }
   throw new Error("Format non pris en charge. Envoyez un PDF, un fichier Word (.docx) ou un fichier texte.");
 }

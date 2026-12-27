@@ -75,7 +75,7 @@ async function main() {
   const samplePath = path.join(process.cwd(), "samples", "CV_Amine_Chebaibi.pdf");
   const buffer = fs.readFileSync(samplePath);
   const extracted = await extractCvText("CV_Amine_Chebaibi.pdf", buffer);
-  const parsed = parseCv(extracted.text, extracted.items, extracted.pageWidth);
+  const parsed = parseCv(extracted.text, extracted.items, extracted.pageWidth, extracted.photo);
   const structured = fromBaseResume();
   const source = parsed.experience.length >= 3 && parsed.skills.length >= 5 ? parsed : structured || parsed;
   const resume = cvDataToResume(source);

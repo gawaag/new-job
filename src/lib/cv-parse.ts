@@ -92,7 +92,28 @@ function headingKind(line: string) {
   ) {
     return "experiences";
   }
-  if (["education", "formation", "formations", "etudes", "diplomes et formations", "diplomes formation"].includes(n)) {
+  if (
+    [
+      "education",
+      "formation",
+      "formations",
+      "etudes",
+      "diplomes",
+      "diplome",
+      "diplomes et formations",
+      "diplomes formation",
+      "formations et diplomes",
+      "formation et diplomes",
+      "parcours academique",
+      "parcours scolaire",
+      "cursus",
+      "cursus academique",
+      "cursus scolaire",
+      "scolarite",
+      "academic background",
+      "studies",
+    ].includes(n)
+  ) {
     return "formations";
   }
   if (["atouts", "qualites", "soft skills", "qualites personnelles"].includes(n)) return "atouts";
@@ -140,6 +161,9 @@ type SectionRange = {
   endY: number;
 };
 
+const MONTH_TOKEN =
+  "(?:janv\\.?|jan\\.?|févr\\.?|fevr\\.?|fév\\.?|fev\\.?|mars|avr\\.?|mai|juin|juil\\.?|août|aout|sept\\.?|oct\\.?|nov\\.?|déc\\.?|dec\\.?)";
+
 function isDateRangeText(value: string) {
   const text = clean(value.replace(/[–—]/g, "-"));
   return (
@@ -147,7 +171,26 @@ function isDateRangeText(value: string) {
     (/\b(0?[1-9]|1[0-2])\/(19|20)\d{2}\s*-\s*(0?[1-9]|1[0-2])\/(19|20)\d{2}\b/.test(text) ||
       /\b(0?[1-9]|1[0-2])\/(19|20)\d{2}\s*-\s*(present|présent|aujourd'hui|aujourd hui)\b/i.test(text) ||
       /\b(19|20)\d{2}\s*-\s*(19|20)\d{2}\b/.test(text) ||
-      /\b(0?[1-9]|1[0-2])\/(19|20)\d{2}\b/.test(text))
+      /\b(0?[1-9]|1[0-2])\/(19|20)\d{2}\b/.test(text) ||
+      new RegExp(`${MONTH_TOKEN}\\s*\\d{4}\\s*-\\s*(?:${MONTH_TOKEN}\\s*)?(?:\\d{4}|present|présent|aujourd)`, "i").test(text))
+  );
+}
+
+function extractYearRange(value: string) {
+  const text = clean(value.replace(/[–—]/g, "-"));
+  const range = text.match(/\b((?:19|20)\d{2})\s*[\/-]\s*((?:19|20)\d{2})\b/);
+  if (range) return `${range[1]} - ${range[2]}`;
+  const years = text.match(/\b(?:19|20)\d{2}\b/g);
+  if (!years?.length) return "";
+  return years.length >= 2 ? `${years[0]} - ${years[1]}` : years[0];
+}
+
+function stripYearRange(value: string) {
+  return clean(
+    value
+      .replace(/\b(?:19|20)\d{2}\s*[\/\-–]\s*(?:19|20)\d{2}\b/g, " ")
+      .replace(/\b(?:19|20)\d{2}\b/g, " ")
+      .replace(/\s*[-–]\s*$/g, ""),
   );
 }
 
@@ -219,6 +262,51 @@ function splitList(lines: string[]) {
     else if (line) values.push(prettyToken(line));
   }
   return values.filter((item, index, arr) => item && arr.findIndex((other) => normalize(other) === normalize(item)) === index);
+}
+
+function joinWrappedLines(lines: string[]) {
+  const joined: string[] = [];
+  for (const raw of lines) {
+    const line = clean(raw);
+    if (!line) continue;
+    const prev = joined[joined.length - 1];
+    const continuation =
+      prev &&
+      !headingKind(line) &&
+      !isBullet(line) &&
+      !/[:.!?]$/.test(prev) &&
+      !/^[^:]{2,32}:\s+\S/.test(line) &&
+      /^[a-zà-ÿ0-9]/.test(line);
+    if (continuation) joined[joined.length - 1] = clean(`${prev} ${line}`);
+    else joined.push(line);
+  }
+  return joined;
+}
+
+function looksLikeEducationText(value: string) {
+  return /baccalaur|mast[eè]re|\bmaster\b|\blicence\b|\bbts\b|\bdut\b|\bbut\s*\d|ofppt|\bista\b|lyc[eé]e|facult[eé]|universit|business school|\biae\b|dipl[oô]me|grande [eé]cole/i.test(
+    value,
+  );
+}
+
+function collectSkills(lines: string[]) {
+  const values: string[] = [];
+  for (const line of joinWrappedLines(lines)) {
+    if (/^langues?\s*:/i.test(line) || looksLikeEducationText(line) || headingKind(line)) continue;
+    const category = line.match(/^([^:]{2,32}):\s*(.+)$/);
+    const payload = category && !/fran[cç]ais|anglais|espagnol|allemand/i.test(category[1]) ? category[2] : line;
+    const parts = payload.split(/\s*[,;|]\s*/).map((part) => prettyToken(part.replace(/[:.]+$/, ""))).filter(Boolean);
+    if (parts.length > 1) values.push(...parts);
+    else if (payload) values.push(prettyToken(payload.replace(/[:.]+$/, "")));
+  }
+  return values.filter(
+    (item, index, arr) =>
+      item &&
+      item.length > 1 &&
+      item.length <= 72 &&
+      !looksLikeEducationText(item) &&
+      arr.findIndex((other) => normalize(other) === normalize(item)) === index,
+  );
 }
 
 function looksLikePlace(line: string) {
@@ -312,6 +400,16 @@ function looksLikeJobTitle(line: string) {
 
 function parseDateRange(text: string) {
   const cleaned = clean(text.replace(/[–—]/g, "-"));
+  const named = cleaned.match(
+    new RegExp(`(${MONTH_TOKEN}\\s*\\.?\\s*\\d{4})\\s*-\\s*((?:${MONTH_TOKEN}\\s*\\.?\\s*)?(?:\\d{4}|présent|present|aujourd[' ]hui))`, "i"),
+  );
+  if (named) return { start: clean(named[1]), end: clean(named[2]) };
+  const numeric = cleaned.match(
+    /((?:0?[1-9]|1[0-2])\/(?:19|20)\d{2})\s*-\s*((?:0?[1-9]|1[0-2])\/(?:19|20)\d{2}|présent|present|aujourd[' ]hui)/i,
+  );
+  if (numeric) return { start: numeric[1], end: numeric[2] };
+  const years = cleaned.match(/\b((?:19|20)\d{2})\s*-\s*((?:19|20)\d{2}|présent|present)\b/i);
+  if (years) return { start: years[1], end: years[2] };
   const parts = cleaned.split(/\s+-\s+/);
   return { start: clean(parts[0] || ""), end: clean(parts.slice(1).join(" - ")) };
 }
@@ -565,39 +663,155 @@ function assignDatesByOrder(
   return out;
 }
 
+function looksLikeDegreeLine(line: string) {
+  return /^(master|mast[eè]re|mba|licence|bachelor|programme|dipl[oô]me|baccalaur[eé]at|bts|dut|but|deug|doctorat|phd|cap|brevet)\b/i.test(
+    line,
+  );
+}
+
+function looksLikeSchoolMeta(line: string) {
+  const text = clean(line);
+  if (!text || looksLikeDegreeLine(text) || headingKind(text)) return false;
+  if (extractYearRange(text)) return true;
+  if (/,\s*[A-ZÀ-Ÿ]/.test(text) && text.length < 64) return true;
+  return /^(rabat|paris|sal[eé]|toulon|lyon|maroc|france)\b/i.test(text);
+}
+
+function splitDegreeAndSchool(line: string) {
+  const text = stripYearRange(line);
+  const dashed = text.split(/\s*[-–]\s*/).map((part) => clean(part)).filter(Boolean);
+  if (dashed.length >= 2 && /ofppt|ista|lyc[eé]e|facult|universit|école|ecole|school|iae|ofppt/i.test(dashed.slice(1).join(" "))) {
+    return { degree: dashed[0], institution: dashed.slice(1).join(" - ") };
+  }
+  return { degree: text, institution: "" };
+}
+
+function fillEducationMeta(row: Education, line: string) {
+  const year = extractYearRange(line);
+  const rest = stripYearRange(line);
+  const locationMatch = rest.match(/([A-ZÀ-Ÿ][a-zà-ÿ-]+(?:[-\s][A-ZÀ-Ÿ][a-zà-ÿ-]+)*,\s*[A-ZÀ-Ÿ][a-zà-ÿ-]+)$/);
+  if (year && !row.year) row.year = year;
+  if (!rest) return;
+  if (!row.institution) {
+    if (/lyc[eé]e|ofppt|ista|facult/i.test(rest)) {
+      row.institution = rest;
+      const city = rest.match(/,\s*([^,]+)$/);
+      if (city && city[1].length < 32) row.location = clean(city[1]);
+      return;
+    }
+    row.institution = locationMatch ? clean(rest.slice(0, locationMatch.index).replace(/[,\s]+$/, "")) || rest : rest;
+    if (locationMatch) row.location = locationMatch[1];
+    return;
+  }
+  if (!row.location) row.location = locationMatch ? locationMatch[1] : rest;
+}
+
 function parseEducationBySection(lines: LayoutLine[], dateLines: LayoutLine[]): Education[] {
   const content = lines.map((line) => clean(line.text)).filter(Boolean);
   const years = dateLines
-    .map((line) => clean(line.text))
-    .filter((line, index, all) => isDateRangeText(line) && all.findIndex((other) => normalize(other) === normalize(line)) === index)
-    .map((line) => {
-      const match = line.match(/\b(19|20)\d{2}\b/g);
-      if (!match || !match.length) return "";
-      return match.length >= 2 ? `${match[0]} - ${match[1]}` : match[0];
-    })
-    .filter(Boolean);
+    .map((line) => extractYearRange(line.text) || (isDateRangeText(line.text) ? extractYearRange(line.text) : ""))
+    .filter((line, index, all) => line && all.findIndex((other) => other === line) === index);
   const rows: Education[] = [];
-  let pendingDegree = "";
-  for (const line of content) {
-    if (/^(master|mast[eè]re|mba|licence|bachelor|programme|dipl[oô]me|baccalaur[eé]at)/i.test(line)) {
-      if (pendingDegree) rows.push({ degree: pendingDegree, institution: "", location: "", year: "" });
-      pendingDegree = line;
+  for (let i = 0; i < content.length; i++) {
+    const line = content[i];
+    const next = content[i + 1] || "";
+    const degreeStart =
+      looksLikeDegreeLine(line) ||
+      (looksLikeEducationText(line) && !looksLikeSchoolMeta(line) && (looksLikeSchoolMeta(next) || Boolean(extractYearRange(next))));
+    if (!degreeStart) {
+      if (rows.length && (looksLikeSchoolMeta(line) || extractYearRange(line))) fillEducationMeta(rows[rows.length - 1], line);
       continue;
     }
-    if (pendingDegree) {
-      const locationMatch = line.match(/([A-ZÀ-Ÿ][a-zà-ÿ-]+(?:[-\s][A-ZÀ-Ÿ][a-zà-ÿ-]+)*,\s*[A-ZÀ-Ÿ][a-zà-ÿ-]+)$/);
-      rows.push({
-        degree: pendingDegree,
-        institution: line.replace(/\s{2,}/g, " "),
-        location: locationMatch ? locationMatch[1] : "",
-        year: "",
-      });
-      pendingDegree = "";
+    const split = splitDegreeAndSchool(line);
+    const row: Education = {
+      degree: split.degree,
+      institution: split.institution,
+      location: "",
+      year: extractYearRange(line),
+    };
+    if (next && !looksLikeDegreeLine(next) && (looksLikeSchoolMeta(next) || !extractYearRange(line) || split.institution)) {
+      fillEducationMeta(row, next);
+      i += 1;
     }
+    rows.push(row);
   }
-  if (pendingDegree) rows.push({ degree: pendingDegree, institution: "", location: "", year: "" });
-  for (let i = 0; i < rows.length && i < years.length; i++) rows[i].year = years[i];
+  for (let i = 0; i < rows.length && i < years.length; i++) {
+    if (!rows[i].year) rows[i].year = years[i];
+  }
   return rows.filter((row) => row.degree || row.institution);
+}
+
+function harvestEducation(lines: string[]): Education[] {
+  const content = lines.map((line) => clean(line)).filter(Boolean);
+  const rows: Education[] = [];
+  for (let i = 0; i < content.length; i++) {
+    const line = content[i];
+    if (headingKind(line) || isBullet(line)) continue;
+    const next = content[i + 1] || "";
+    const degreeLike =
+      looksLikeDegreeLine(line) ||
+      (looksLikeEducationText(line) && !looksLikeJobTitle(line) && line.length < 90) ||
+      (/année|annee/i.test(line) && /facult|licence|master|economie|économie/i.test(line));
+    if (!degreeLike) continue;
+    const split = splitDegreeAndSchool(line);
+    const row: Education = {
+      degree: split.degree,
+      institution: split.institution,
+      location: "",
+      year: extractYearRange(line),
+    };
+    if (next && !looksLikeDegreeLine(next) && (looksLikeSchoolMeta(next) || looksLikeEducationText(next))) {
+      fillEducationMeta(row, next);
+      i += 1;
+    }
+    rows.push(row);
+  }
+  return rows.filter((row) => row.degree);
+}
+
+function educationScore(rows: Education[]) {
+  return rows.reduce((score, row) => score + (row.degree ? 2 : 0) + (row.institution ? 1 : 0) + (row.year ? 1 : 0), 0);
+}
+
+function solidEducation(rows: Education[]) {
+  return rows.filter((row) => looksLikeDegreeLine(row.degree) || looksLikeEducationText(`${row.degree} ${row.institution}`));
+}
+
+function pickBetterEducation(primary: Education[], secondary: Education[]) {
+  const left = solidEducation(primary);
+  const right = solidEducation(secondary);
+  if (!left.length) return right.length ? right : primary;
+  if (!right.length) return left;
+  return educationScore(right) > educationScore(left) + 1 ? right : left;
+}
+
+function splitCompanyAndDate(line: string) {
+  const text = clean(line.replace(/[–—]/g, "-"));
+  const match = text.match(
+    new RegExp(`^(.*?)\\s+((?:${MONTH_TOKEN}|0?[1-9]|1[0-2])\\.?\\s*\\/?\\s*(?:19|20)\\d{2}\\s*-\\s*.+)$`, "i"),
+  );
+  if (!match) return { company: "", dates: parseDateRange("") };
+  return { company: clean(match[1]), dates: parseDateRange(match[2]) };
+}
+
+function enrichExperiencesFromSideLines(experience: Experience[], sideLines: LayoutLine[]) {
+  const dated = sideLines
+    .map((line) => ({ line, parsed: splitCompanyAndDate(line.text) }))
+    .filter((row) => row.parsed.dates.start && (row.parsed.company || isDateRangeText(row.line.text)));
+  if (!dated.length) return experience;
+  return experience.map((item, index) => {
+    const extra = dated[index];
+    if (!extra) return item;
+    const next = { ...item };
+    if (!next.start_date) next.start_date = extra.parsed.dates.start;
+    if (!next.end_date) next.end_date = extra.parsed.dates.end;
+    const companyLooksLikePlace = looksLikePlace(next.company) || /france|maroc|rabat|nantes|bagneux/i.test(next.company);
+    if (extra.parsed.company && (!next.company || companyLooksLikePlace)) {
+      if (companyLooksLikePlace && next.company && !next.location) next.location = next.company.split("-")[0].trim();
+      next.company = extra.parsed.company;
+    }
+    return next;
+  });
 }
 
 function parseEducation(schoolLines: LayoutLine[], degreeLines: string[]): Education[] {
@@ -638,7 +852,7 @@ function parseEducation(schoolLines: LayoutLine[], degreeLines: string[]): Educa
   })).filter((item) => item.degree || item.institution);
 }
 
-function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
+function parseFromColumns(columns: LayoutColumn[], rawText: string, photo: string | null = null): CvData {
   const lines = allLines(columns).map((line) => line.text);
   const mainColumn = pickMainColumn(columns);
   const ranges = detectSectionRanges(columns);
@@ -669,9 +883,8 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
 
   const competencesRange = rangeFor("competences");
   const competencesLines = competencesRange ? linesInRange(columns, competencesRange, false).map((line) => line.text) : sectionLines(columns, "competences").map((line) => line.text);
-  const skills = splitList(competencesLines).filter(
+  const skills = collectSkills(competencesLines).filter(
     (item) =>
-      item.length < 40 &&
       !/guyancourt|florine|mensil|mesnil|amelot|créteil|creteil|bagneux|education|intérêt|interet|anglais|français|@|\d{5}/i.test(
         item,
       ),
@@ -733,11 +946,16 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
       (line) => line.column !== experienceRange.column && isDateRangeText(line.text),
     );
     experience = assignDatesByOrder(expNodes, dateLines).map((row) => row.experience);
+    const sideLines = allLines(columns).filter((line) => line.column !== experienceRange.column);
+    experience = enrichExperiencesFromSideLines(experience, sideLines);
   }
   if (!experience.length) experience = parseExperienceBlocks(companyLines, detailColumn ? detailLines : []);
   if (experience.length < 1) {
     const fallbackLines = sectionLines(columns, "experiences").map((line) => line.text);
     experience = parseInlineExperiences(fallbackLines.length ? fallbackLines : lines);
+  }
+  if (experience.some((item) => !item.start_date || looksLikePlace(item.company) || /france|maroc/i.test(item.company))) {
+    experience = enrichExperiencesFromSideLines(experience, allLines(columns));
   }
 
   const schoolLines = (educationHeading ? columns[educationHeading.column]?.lines || [] : []).filter((line) => {
@@ -757,14 +975,16 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
   if (educationRange) {
     const eduLines = linesInRange(columns, educationRange, false);
     const eduDates = linesInRange(columns, educationRange, true).filter(
-      (line) => line.column !== educationRange.column && isDateRangeText(line.text),
+      (line) => line.column !== educationRange.column && (isDateRangeText(line.text) || Boolean(extractYearRange(line.text))),
     );
     education = parseEducationBySection(eduLines, eduDates);
   }
-  if (!education.length) education = parseEducation(schoolLines, degreeLines);
+  const fallbackEducation = parseEducation(schoolLines, degreeLines);
+  education = pickBetterEducation(education, fallbackEducation);
   if (!education.length) {
     education = parseEducation(sectionLines(columns, "formations"), degreeLines);
   }
+  education = pickBetterEducation(education, harvestEducation(lines));
 
   return normalizeCv({
     name: extractName(lines, email),
@@ -773,7 +993,7 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
     phone,
     location,
     linkedin: extractLinkedin(rawText),
-    photo: null,
+    photo,
     summary: clean(profil),
     skills,
     languages,
@@ -786,10 +1006,10 @@ function parseFromColumns(columns: LayoutColumn[], rawText: string): CvData {
   });
 }
 
-export function parseCv(text: string, items: TextItem[] = [], pageWidth = 595): CvData {
+export function parseCv(text: string, items: TextItem[] = [], pageWidth = 595, photo: string | null = null): CvData {
   const raw_text = text.replace(/\u0000/g, "").trim();
   const columns = items.length ? columnsFromItems(items, pageWidth) : columnsFromText(raw_text);
-  const parsed = parseFromColumns(columns, raw_text || flattenColumns(columns));
+  const parsed = parseFromColumns(columns, raw_text || flattenColumns(columns), photo);
   return cleanCvData(parsed);
 }
 

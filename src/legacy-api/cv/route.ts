@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   }
   try {
     const extracted = await extractCvText(file.name, buffer);
-    const parsed = await maybePolishCv(parseCv(extracted.text, extracted.items));
+    const parsed = await maybePolishCv(parseCv(extracted.text, extracted.items, extracted.pageWidth, extracted.photo));
     const resume = cvDataToResume(parsed);
     ensureDirs();
     const stored = path.join(UPLOAD_DIR, `${user.id}-${Date.now()}-${file.name.replace(/[^\w.\-]+/g, "_")}`);
