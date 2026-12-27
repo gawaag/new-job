@@ -1,0 +1,6 @@
+﻿produit;libelle;famille_produit;unite
+P-USI-01;Arbre usiné A12;Pièces usinées;pièce
+P-USI-02;Bride usinée B7;Pièces usinées;pièce
+P-SOU-01;Châssis mécano-soudé C3;Ensembles soudés;ensemble
+P-SOU-02;Carter soudé D9;Ensembles soudés;ensemble
+P-MNT-01;Kit maintenance M1;Maintenance;kit

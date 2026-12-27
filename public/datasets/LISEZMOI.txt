@@ -1,0 +1,18 @@
+﻿Hyperysco Industrie SAS — jeux de données pédagogiques 2025-2026
+
+Ces fichiers sont fictifs. Ils servent uniquement à s'entraîner (Excel, Power Query, Power BI, contrôle de gestion).
+Ils ne représentent pas les livres réels d'une entreprise.
+
+Format : CSV UTF-8 avec BOM, séparateur point-virgule, décimales à virgule.
+
+- hyperysco-grand-livre-2025-2026.csv
+- hyperysco-revenus-marges-2025-2026.csv
+- hyperysco-personnel-2025-2026.csv
+- hyperysco-capex-2025-2026.csv
+- hyperysco-ifrs16-2025-2026.csv
+- hyperysco-dim-temps.csv
+- hyperysco-dim-comptes.csv
+- hyperysco-dim-centres-cout.csv
+- hyperysco-dim-produits.csv
+- hyperysco-dim-sites.csv
+- hyperysco-datasets-2025-2026.zip

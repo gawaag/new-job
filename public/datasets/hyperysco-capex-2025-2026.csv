@@ -1,0 +1,12 @@
+﻿societe;id_projet;libelle;site;categorie;date_commande;date_mise_en_service;montant_ht;duree_amort_ans;amort_annuel;statut;mention_pedagogique
+Hyperysco Industrie SAS;CAP-2501;Centre d'usinage 5 axes;LYO;Machine;2025-01-18;2025-04-12;286000,00;8;35750,00;En service;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2502;Robot de soudage;NAN;Machine;2025-02-03;2025-06-20;174500,00;7;24928,57;En service;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2503;Serveur de reporting;SIE;Informatique;2025-03-11;2025-03-28;18600,00;3;6200,00;En service;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2504;Extension quai Lille;LIL;Bâtiment;2025-04-07;2025-11-15;212000,00;20;10600,00;En service;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2505;Chariot élévateur;LIL;Véhicule;2025-05-22;2025-07-01;32800,00;5;6560,00;En service;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2506;Ligne de contrôle vision;LYO;Machine;2025-08-14;2025-12-02;96500,00;6;16083,33;En service;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2601;Mise à niveau Power BI passerelle;SIE;Informatique;2026-01-09;2026-02-16;12400,00;3;4133,33;En service;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2602;Presse plieuse Nantes;NAN;Machine;2026-02-20;2026-07-08;158000,00;8;19750,00;En service;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2603;Rénovation vestiaires Lyon;LYO;Bâtiment;2026-03-04;;74000,00;15;4933,33;En cours;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2604;Véhicule utilitaire Lille;LIL;Véhicule;2026-05-18;2026-06-30;27600,00;5;5520,00;En service;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;CAP-2605;Cellule robotisée Lyon;LYO;Machine;2026-09-01;;241000,00;8;30125,00;Reporté;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels

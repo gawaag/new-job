@@ -1,0 +1,19 @@
+﻿compte;libelle;classe;nature;rubrique
+101000;Capital social;1;Bilan;Capitaux propres
+164000;Emprunts;1;Bilan;Dettes financières
+215400;Matériel industriel;2;Bilan;Immobilisations
+218300;Matériel informatique;2;Bilan;Immobilisations
+281540;Amort. matériel industriel;2;Bilan;Amortissements
+401000;Fournisseurs;4;Bilan;Fournisseurs
+411000;Clients;4;Bilan;Clients
+421000;Personnel - rémunérations dues;4;Bilan;Personnel
+431000;Sécurité sociale;4;Bilan;Organismes sociaux
+445660;TVA déductible;4;Bilan;TVA
+445710;TVA collectée;4;Bilan;TVA
+512000;Banque;5;Bilan;Trésorerie
+601000;Achats de matières;6;Résultat;Achats
+613200;Locations immobilières;6;Résultat;Charges externes
+641000;Rémunérations du personnel;6;Résultat;Personnel
+645000;Charges de sécurité sociale;6;Résultat;Personnel
+681120;Dotations aux amortissements;6;Résultat;Amortissements
+701000;Ventes de produits finis;7;Résultat;Chiffre d'affaires

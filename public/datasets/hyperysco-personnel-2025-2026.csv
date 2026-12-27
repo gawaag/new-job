@@ -1,0 +1,385 @@
+﻿societe;annee;mois;periode;matricule;nom;prenom;site;service;poste;contrat;etp;salaire_brut;charges_patronales;cout_total;mention_pedagogique
+Hyperysco Industrie SAS;2025;1;2025-01;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;1;2025-01;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;2;2025-02;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;3;2025-03;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;4;2025-04;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;5;2025-05;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;6;2025-06;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;7;2025-07;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;8;2025-08;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;9;2025-09;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;10;2025-10;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;11;2025-11;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3450,00;1449,00;4899,00;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;2980,00;1251,60;4231,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;1968,00;826,56;2794,56;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2720,00;1142,40;3862,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2280,00;957,60;3237,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2190,00;919,80;3109,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2610,00;1096,20;3706,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2210,00;928,20;3138,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2490,00;1045,80;3535,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2140,00;898,80;3038,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2890,00;1213,80;4103,80;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3120,00;1310,40;4430,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2412,00;1013,04;3425,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1280,00;537,60;1817,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3310,00;1390,20;4700,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2025;12;2025-12;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2380,00;999,60;3379,60;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;1;2026-01;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;2;2026-02;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;3;2026-03;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;4;2026-04;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;5;2026-05;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;6;2026-06;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;7;2026-07;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;8;2026-08;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;9;2026-09;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;10;2026-10;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;11;2026-11;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H001;Martin;Léa;SIE;Contrôle de gestion;Contrôleuse de gestion;CDI;1,00;3536,25;1485,23;5021,48;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H002;Bernard;Hugo;SIE;Contrôle de gestion;Analyste reporting;CDI;1,00;3054,50;1282,89;4337,39;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H003;Petit;Nora;SIE;Finance;Comptable fournisseurs;CDI;0,80;2017,20;847,22;2864,42;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H004;Robert;Yanis;LYO;Production;Chef d'équipe usinage;CDI;1,00;2788,00;1170,96;3958,96;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H005;Richard;Maya;LYO;Production;Opératrice CN;CDI;1,00;2337,00;981,54;3318,54;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H006;Durand;Louis;LYO;Production;Soudeur;CDD;1,00;2244,75;942,80;3187,55;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H007;Moreau;Chloé;NAN;Production;Technicienne méthodes;CDI;1,00;2675,25;1123,61;3798,86;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H008;Simon;Adam;NAN;Production;Opérateur assemblage;CDI;1,00;2265,25;951,41;3216,66;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H009;Laurent;Lina;NAN;Qualité;Contrôleuse qualité;CDI;1,00;2552,25;1071,95;3624,20;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H010;Michel;Noah;LIL;Logistique;Magasinier;CDI;1,00;2193,50;921,27;3114,77;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H011;Garcia;Emma;LIL;Logistique;Responsable entrepôt;CDI;1,00;2962,25;1244,15;4206,40;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H012;David;Tom;SIE;Commercial;Chargé d'affaires;CDI;1,00;3198,00;1343,16;4541,16;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H013;Bertrand;Alice;SIE;RH;Gestionnaire paie;CDI;0,90;2472,30;1038,37;3510,67;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H014;Roux;Enzo;LYO;Maintenance;Apprenti maintenance;Apprentissage;1,00;1312,00;551,04;1863,04;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H015;Vincent;Jade;SIE;Audit interne;Auditrice interne;CDI;1,00;3392,75;1424,96;4817,71;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
+Hyperysco Industrie SAS;2026;12;2026-12;H016;Fournier;Mehdi;NAN;Production;Régleur;CDI;1,00;2439,50;1024,59;3464,09;DONNEES FICTIVES PEDAGOGIQUES - ne pas utiliser comme comptes reels
