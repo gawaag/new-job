@@ -169,6 +169,9 @@ export const SITE_COPY = {
     searchSortAria: "Choisir l'ordre des offres",
     searchSortNewest: "Plus récente",
     searchSortOldest: "Plus ancienne",
+    searchSimplifiedOnly: "Uniquement les candidatures simplifiées",
+    searchSimplifiedLead:
+      "Affiche seulement les offres HelloWork, LinkedIn ou JobTeaser où l'on peut postuler directement, sans passer par un autre site. Une offre déjà publiée sans cette information reste masquée jusqu'à la prochaine recherche.",
     searchGroupJob: "Métier",
     searchGroupCity: "Ville",
     searchGroupContract: "Contrat",
@@ -394,6 +397,9 @@ export const SITE_COPY = {
     searchSortAria: "Choose the job order",
     searchSortNewest: "Newest first",
     searchSortOldest: "Oldest first",
+    searchSimplifiedOnly: "Simplified applications only",
+    searchSimplifiedLead:
+      "Shows only HelloWork, LinkedIn or JobTeaser jobs you can apply to directly, without leaving for another site. A job already published without this information stays hidden until the next search.",
     searchGroupJob: "Role",
     searchGroupCity: "City",
     searchGroupContract: "Contract",

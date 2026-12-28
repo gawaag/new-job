@@ -28,6 +28,7 @@ import {
   type OfferSort,
 } from "@/lib/job-search";
 import { structureOffer } from "@/lib/job-structure";
+import { jobIsSimplifiedApply, loadSimplifiedOnly, saveSimplifiedOnly } from "@/lib/simplified-apply";
 import type { Job, SearchCriteria } from "@/lib/types";
 
 type FeedJob = Job & { id: number };
@@ -57,6 +58,7 @@ export function BotsSearchClient() {
   const [launched, setLaunched] = useState(false);
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
   const [offerSort, setOfferSort] = useState<OfferSort>("newest");
+  const [simplifiedOnly, setSimplifiedOnly] = useState(false);
   const [ownerMessage, setOwnerMessage] = useState("");
   const [userId, setUserId] = useState("");
   const [ownerCanScrape, setOwnerCanScrape] = useState(false);
@@ -90,6 +92,7 @@ export function BotsSearchClient() {
     setCriteria(loadSearch());
     setDateFilter(loadDateFilter());
     setOfferSort(loadOfferSort());
+    setSimplifiedOnly(loadSimplifiedOnly());
     setLaunched(window.localStorage.getItem(LAUNCH_KEY) === "1");
     reloadJobs();
     window.addEventListener("offrescv-auth", syncAccount);
@@ -107,9 +110,10 @@ export function BotsSearchClient() {
   const searchedJobs = useMemo(() => {
     return jobs.filter((job) => {
       if (launched && !jobMatchesSearch(job, criteria)) return false;
-      return jobMatchesDate(job, dateFilter);
+      if (!jobMatchesDate(job, dateFilter)) return false;
+      return simplifiedOnly ? jobIsSimplifiedApply(job) : true;
     });
-  }, [jobs, launched, criteria, dateFilter]);
+  }, [jobs, launched, criteria, dateFilter, simplifiedOnly]);
 
   const titleHiddenCount = useMemo(() => {
     if (!excludeTitleWords) return 0;
@@ -145,6 +149,8 @@ export function BotsSearchClient() {
     setCriteria(cleared);
     setLaunched(false);
     setDateFilter("all");
+    setSimplifiedOnly(false);
+    saveSimplifiedOnly(false);
     persist(cleared, false, "all");
   }
 
@@ -159,6 +165,7 @@ export function BotsSearchClient() {
         criteria={criteria}
         dateFilter={dateFilter}
         offerSort={offerSort}
+        simplifiedOnly={simplifiedOnly}
         launched={launched}
         resultCount={visibleJobs.length}
         totalCount={jobs.length}
@@ -168,6 +175,10 @@ export function BotsSearchClient() {
         onOfferSortChange={(next) => {
           setOfferSort(next);
           window.localStorage.setItem(SORT_KEY, next);
+        }}
+        onSimplifiedOnlyChange={(next) => {
+          setSimplifiedOnly(next);
+          saveSimplifiedOnly(next);
         }}
         onLaunch={launch}
         onReset={reset}

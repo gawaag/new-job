@@ -9,6 +9,13 @@ import {
 import { finishScrapeRun, listUsersWithCv, getCv, startScrapeRun, upsertJob } from "./db";
 import { jobMatchesDate, listingPageIsPastDateFilter, normalizeDateFilter, type DateFilter } from "./job-search";
 import { searchQueriesForUser } from "./match";
+import {
+  helloWorkEasyApplyFromHtml,
+  jobTeaserEasyApplyFromText,
+  linkedInEasyApplyFromHtml,
+  textLooksSimplifiedApply,
+  type EasyApplyFlag,
+} from "./simplified-apply";
 import type { SearchCriteria } from "./types";
 
 export type ScrapedJob = {
@@ -21,6 +28,7 @@ export type ScrapedJob = {
   description: string;
   url: string;
   posted_at: string;
+  easy_apply?: EasyApplyFlag;
 };
 
 type FetchSession = {
@@ -361,6 +369,8 @@ function parseHelloWorkCards(html: string, contract: string) {
     const jobContract = card.find('[data-cy="contractCard"]').first().text().replace(/\s+/g, " ").trim();
     const posted = card.find(".typo-s").last().text().replace(/\s+/g, " ").trim();
     const description = (link.attr("aria-label") || `${title} ${company} ${location}`).replace(/\s+/g, " ").trim();
+    const analytics = `${link.attr("data-analytics-values-param") || ""} ${card.html() || ""}`;
+    const easyApply = helloWorkEasyApplyFromHtml(analytics);
     if (!id || !title) return;
     if (!contractMatches(jobContract, contract)) return;
     jobs.push({
@@ -373,6 +383,7 @@ function parseHelloWorkCards(html: string, contract: string) {
       description,
       url: `https://www.hellowork.com/fr-fr/emplois/${id}.html`,
       posted_at: posted,
+      ...(easyApply === undefined ? {} : { easy_apply: easyApply }),
     });
   });
   return jobs;
@@ -455,6 +466,7 @@ export async function scrapeLinkedIn(
   dateFilter: DateFilter = "all",
 ): Promise<ScrapedJob[]> {
   const posted = normalizeDateFilter(dateFilter);
+  linkedInApplyBlocked = false;
   const jobs: ScrapedJob[] = [];
   const seen = new Set<string>();
   let start = 0;
@@ -478,8 +490,9 @@ export async function scrapeLinkedIn(
     for (const job of keepJobsForDate(parsed, posted)) {
       if (seen.has(job.source_id) || jobs.length >= limit) continue;
       seen.add(job.source_id);
-      jobs.push(job);
-      batch.push(job);
+      const classified = await classifyLinkedInJob(job);
+      jobs.push(classified);
+      batch.push(classified);
     }
     if (batch.length) onBatch?.(batch);
     if (listingPageIsPastDateFilter(parsed, posted)) break;
@@ -488,6 +501,37 @@ export async function scrapeLinkedIn(
     start += 25;
   }
   return jobs;
+}
+
+let linkedInApplyBlocked = false;
+
+async function classifyLinkedInJob(job: ScrapedJob): Promise<ScrapedJob> {
+  if (linkedInApplyBlocked || !job.source_id) return job;
+  try {
+    await sleep(1200 + Math.floor(Math.random() * 900));
+    const page = await fetchPublic(`https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/${job.source_id}`);
+    if (page.status === 429 || page.status === 999 || page.status === 403) {
+      linkedInApplyBlocked = true;
+      return job;
+    }
+    if (!page.ok) return job;
+    const easyApply = linkedInEasyApplyFromHtml(page.text);
+    return easyApply === undefined ? job : { ...job, easy_apply: easyApply };
+  } catch {
+    return job;
+  }
+}
+
+function sourceLooksLike(source: string, url: string, needle: string) {
+  return `${source} ${url}`.toLowerCase().includes(needle);
+}
+
+function detectImportedEasyApply(source: string, url: string, html: string, text: string): EasyApplyFlag | undefined {
+  if (sourceLooksLike(source, url, "hellowork")) return helloWorkEasyApplyFromHtml(html);
+  if (sourceLooksLike(source, url, "linkedin.")) return linkedInEasyApplyFromHtml(html);
+  if (sourceLooksLike(source, url, "jobteaser")) return jobTeaserEasyApplyFromText(`${html} ${text}`);
+  if (textLooksSimplifiedApply(`${html} ${text}`)) return 1;
+  return undefined;
 }
 
 function parseJobPosting(html: string, fallbackUrl: string): ScrapedJob | null {
@@ -528,7 +572,8 @@ export async function importJobFromUrl(rawUrl: string): Promise<ScrapedJob> {
   if (page.ok) {
     const jsonLd = parseJobPosting(page.text, url);
     if (jsonLd?.title) {
-      return { ...jsonLd, source: host, source_id: url, url };
+      const easyApply = detectImportedEasyApply(host, url, page.text, jsonLd.description);
+      return { ...jsonLd, source: host, source_id: url, url, ...(easyApply === undefined ? {} : { easy_apply: easyApply }) };
     }
     const $ = cheerio.load(page.text);
     const title = $("meta[property='og:title']").attr("content") || $("title").first().text() || "Offre ajoutée";
@@ -536,6 +581,7 @@ export async function importJobFromUrl(rawUrl: string): Promise<ScrapedJob> {
       $("meta[property='og:description']").attr("content") ||
       $("meta[name='description']").attr("content") ||
       "";
+    const easyApply = detectImportedEasyApply(host, url, page.text, `${title} ${description}`);
     return {
       source: host,
       source_id: url,
@@ -546,6 +592,7 @@ export async function importJobFromUrl(rawUrl: string): Promise<ScrapedJob> {
       description: description.trim(),
       url,
       posted_at: "",
+      ...(easyApply === undefined ? {} : { easy_apply: easyApply }),
     };
   }
   return {

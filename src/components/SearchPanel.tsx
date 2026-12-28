@@ -25,6 +25,7 @@ type SearchPanelProps = {
   criteria: SearchCriteria;
   dateFilter: DateFilter;
   offerSort: OfferSort;
+  simplifiedOnly: boolean;
   launched: boolean;
   resultCount: number;
   totalCount: number;
@@ -32,6 +33,7 @@ type SearchPanelProps = {
   onCriteriaChange: (next: SearchCriteria) => void;
   onDateFilterChange: (next: DateFilter) => void;
   onOfferSortChange: (next: OfferSort) => void;
+  onSimplifiedOnlyChange: (next: boolean) => void;
   onLaunch: (next: SearchCriteria) => void;
   onReset: () => void;
   canLaunchLive: boolean;
@@ -41,6 +43,7 @@ export function SearchPanel({
   criteria,
   dateFilter,
   offerSort,
+  simplifiedOnly,
   launched,
   resultCount,
   totalCount,
@@ -48,6 +51,7 @@ export function SearchPanel({
   onCriteriaChange,
   onDateFilterChange,
   onOfferSortChange,
+  onSimplifiedOnlyChange,
   onLaunch,
   onReset,
   canLaunchLive,
@@ -159,6 +163,17 @@ export function SearchPanel({
               {t("searchSortOldest")}
             </button>
           </div>
+        </div>
+        <div className="stack">
+          <label className="inline jobs-safety-toggle">
+            <input
+              type="checkbox"
+              checked={simplifiedOnly}
+              onChange={(event) => onSimplifiedOnlyChange(event.target.checked)}
+            />
+            {t("searchSimplifiedOnly")}
+          </label>
+          <p className="muted">{t("searchSimplifiedLead")}</p>
         </div>
         <div className="toolbar search-actions">
           <button className="btn search-launch" type="submit">

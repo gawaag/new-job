@@ -131,6 +131,7 @@ export type Job = {
   url: string;
   posted_at: string;
   scraped_at: string;
+  easy_apply?: number | boolean | null;
 };
 
 export type UserJob = {

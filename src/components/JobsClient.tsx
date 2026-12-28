@@ -22,6 +22,7 @@ import {
 import { structureOffer } from "@/lib/job-structure";
 import { scoreJob } from "@/lib/match";
 import { isRestrictedJob, normalizeRestrictedText } from "@/lib/restricted-jobs-filter";
+import { jobIsSimplifiedApply, loadSimplifiedOnly, saveSimplifiedOnly } from "@/lib/simplified-apply";
 import { resumeToCvData } from "@/lib/resume";
 import {
   loadTitleFilterEnabled,
@@ -118,6 +119,7 @@ export function JobsClient() {
   const [launched, setLaunched] = useState(false);
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
   const [offerSort, setOfferSort] = useState<OfferSort>("newest");
+  const [simplifiedOnly, setSimplifiedOnly] = useState(false);
   const [statusFilter, setStatusFilter] = useState("all");
   const [userId, setUserId] = useState("");
   const [excludeRestricted, setExcludeRestricted] = useState(true);
@@ -159,6 +161,7 @@ export function JobsClient() {
     setCriteria(loadSearch());
     setDateFilter(loadDateFilter());
     setOfferSort(loadOfferSort());
+    setSimplifiedOnly(loadSimplifiedOnly());
     setLaunched(window.localStorage.getItem(LAUNCH_KEY) === "1");
     reloadJobs();
     window.addEventListener("offrescv-auth", syncAccount);
@@ -212,8 +215,9 @@ export function JobsClient() {
       })
       .filter((job) => job.status !== "hidden")
       .filter((job) => (launched ? jobMatchesSearch(job, criteria) : true))
-      .filter((job) => jobMatchesDate(job, dateFilter));
-  }, [jobs, state, cv, launched, criteria, dateFilter, excludedCompanies, excludedCompaniesNormalized]);
+      .filter((job) => jobMatchesDate(job, dateFilter))
+      .filter((job) => (simplifiedOnly ? jobIsSimplifiedApply(job) : true));
+  }, [jobs, state, cv, launched, criteria, dateFilter, simplifiedOnly, excludedCompanies, excludedCompaniesNormalized]);
 
   const titleHiddenCount = useMemo(() => {
     if (!excludeTitleWords) return 0;
@@ -281,6 +285,7 @@ export function JobsClient() {
         criteria={criteria}
         dateFilter={dateFilter}
         offerSort={offerSort}
+        simplifiedOnly={simplifiedOnly}
         launched={launched}
         resultCount={filteredRows.length}
         totalCount={visibleTotal}
@@ -293,6 +298,10 @@ export function JobsClient() {
         onOfferSortChange={(next) => {
           setOfferSort(next);
           window.localStorage.setItem(SORT_KEY, next);
+        }}
+        onSimplifiedOnlyChange={(next) => {
+          setSimplifiedOnly(next);
+          saveSimplifiedOnly(next);
         }}
         canLaunchLive={ownerCanScrape}
         onLaunch={(next) => {
@@ -307,6 +316,8 @@ export function JobsClient() {
           setCriteria(cleared);
           setLaunched(false);
           setDateFilter("all");
+          setSimplifiedOnly(false);
+          saveSimplifiedOnly(false);
           persistSearch(cleared, false, "all");
         }}
       />

@@ -61,6 +61,7 @@ function migrate(database: DatabaseSync) {
       posted_at TEXT NOT NULL DEFAULT '',
       scraped_at TEXT NOT NULL,
       closed INTEGER NOT NULL DEFAULT 0,
+      easy_apply INTEGER,
       UNIQUE(source, source_id)
     );
     CREATE TABLE IF NOT EXISTS user_jobs (
@@ -94,6 +95,7 @@ function migrate(database: DatabaseSync) {
   addColumn(database, "users", "target_country", "TEXT NOT NULL DEFAULT 'France'");
   addColumn(database, "users", "target_contract", "TEXT NOT NULL DEFAULT ''");
   addColumn(database, "jobs", "closed", "INTEGER NOT NULL DEFAULT 0");
+  addColumn(database, "jobs", "easy_apply", "INTEGER");
   addColumn(database, "user_jobs", "status", "TEXT NOT NULL DEFAULT 'open'");
   addColumn(database, "user_jobs", "letter_variant", "INTEGER NOT NULL DEFAULT 0");
 }
@@ -246,10 +248,11 @@ export function getCv(userId: number) {
 }
 
 export function upsertJob(job: Omit<Job, "id" | "scraped_at">) {
+  const easyApply = job.easy_apply === 1 || job.easy_apply === true ? 1 : job.easy_apply === 0 || job.easy_apply === false ? 0 : null;
   getDb()
     .prepare(
-      `INSERT INTO jobs (source, source_id, title, company, location, contract, description, url, posted_at, scraped_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO jobs (source, source_id, title, company, location, contract, description, url, posted_at, scraped_at, easy_apply)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(source, source_id) DO UPDATE SET
          title = excluded.title,
          company = excluded.company,
@@ -258,7 +261,8 @@ export function upsertJob(job: Omit<Job, "id" | "scraped_at">) {
          description = CASE WHEN length(excluded.description) > length(jobs.description) THEN excluded.description ELSE jobs.description END,
          url = excluded.url,
          posted_at = excluded.posted_at,
-         scraped_at = excluded.scraped_at`,
+         scraped_at = excluded.scraped_at,
+         easy_apply = CASE WHEN excluded.easy_apply IS NOT NULL THEN excluded.easy_apply ELSE jobs.easy_apply END`,
     )
     .run(
       job.source,
@@ -271,6 +275,7 @@ export function upsertJob(job: Omit<Job, "id" | "scraped_at">) {
       job.url,
       job.posted_at,
       new Date().toISOString(),
+      easyApply,
     );
   const row = getDb()
     .prepare("SELECT id FROM jobs WHERE source = ? AND source_id = ?")
